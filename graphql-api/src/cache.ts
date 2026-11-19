@@ -86,15 +86,24 @@ export const closeCache = async () => {
   }
 }
 
+let jsonCache: JsonCache<unknown> | undefined
+
+const getJsonCache = (): JsonCache<unknown> => {
+  if (!jsonCache) {
+    jsonCache = new JsonCache(config.JSON_CACHE_PATH, config.JSON_CACHE_COMPRESSION)
+  }
+  return jsonCache
+}
+
 const fetchWithJsonCache = async (cacheKey: string, fetchUncached: () => Promise<unknown>) => {
-  const json_cache = new JsonCache(config.JSON_CACHE_PATH, config.JSON_CACHE_COMPRESSION)
-  if (await json_cache.exists(cacheKey)) {
-    return json_cache.get(cacheKey)
+  const sharedJsonCache = getJsonCache()
+  if (await sharedJsonCache.exists(cacheKey)) {
+    return sharedJsonCache.get(cacheKey)
   }
 
   const result = await fetchUncached()
 
-  json_cache.set(cacheKey, result)
+  sharedJsonCache.set(cacheKey, result)
 
   return result
 }
