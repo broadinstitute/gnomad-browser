@@ -27,7 +27,7 @@ export async function writeJsonToFile(
   useCompression = false
 ): Promise<void> {
   try {
-    createDirectoryIfNotExists(dirname(path))
+    await createDirectoryIfNotExists(dirname(path))
     const jsonString = JSON.stringify(obj)
 
     if (useCompression) {
