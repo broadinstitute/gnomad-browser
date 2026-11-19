@@ -103,7 +103,9 @@ const fetchWithJsonCache = async (cacheKey: string, fetchUncached: () => Promise
 
   const result = await fetchUncached()
 
-  sharedJsonCache.set(cacheKey, result)
+  sharedJsonCache.set(cacheKey, result).catch((error) => {
+    logger.warn(`Failed to write JSON cache entry ${cacheKey} (${error})`)
+  })
 
   return result
 }
