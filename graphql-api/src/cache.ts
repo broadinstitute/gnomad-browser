@@ -3,6 +3,7 @@ import { promisify } from 'util'
 import { Redis } from 'ioredis'
 
 import config from './config'
+import { UserVisibleError } from './errors'
 import logger from './logger'
 import { JsonCache } from './queries/helpers/json-cache'
 import largeGenes from './queries/helpers/large-genes'
@@ -95,10 +96,23 @@ const getJsonCache = (): JsonCache<unknown> => {
   return jsonCache
 }
 
-const fetchWithJsonCache = async (cacheKey: string, fetchUncached: () => Promise<unknown>) => {
+const fetchWithJsonCache = async (
+  cacheKey: string,
+  fetchUncached: () => Promise<unknown>,
+  { isTooLargeToFetchUncached }: { isTooLargeToFetchUncached: boolean }
+) => {
   const sharedJsonCache = getJsonCache()
-  if (await sharedJsonCache.exists(cacheKey)) {
-    return sharedJsonCache.get(cacheKey)
+  try {
+    if (await sharedJsonCache.exists(cacheKey)) {
+      return await sharedJsonCache.get(cacheKey)
+    }
+  } catch (error) {
+    logger.warn(`Failed to read JSON cache entry ${cacheKey} (${error})`)
+    if (isTooLargeToFetchUncached) {
+      throw new UserVisibleError(
+        'Data for this gene is too large to load without the cache, which is unavailable. Try again later.'
+      )
+    }
   }
 
   const result = await fetchUncached()
@@ -129,7 +143,9 @@ export const withCache = (
 
     const isLargeGene = largeGenes.some((g) => cacheKey.includes(g))
     if (jsonCacheEnableAll || (jsonCacheLargeGenes && isLargeGene)) {
-      return fetchWithJsonCache(cacheKey, () => fn(...args))
+      return fetchWithJsonCache(cacheKey, () => fn(...args), {
+        isTooLargeToFetchUncached: isLargeGene,
+      })
     }
 
     let cachedResult = null
