@@ -103,8 +103,9 @@ const fetchWithJsonCache = async (
 ) => {
   const sharedJsonCache = getJsonCache()
   try {
-    if (await sharedJsonCache.exists(cacheKey)) {
-      return await sharedJsonCache.get(cacheKey)
+    const cachedResult = await sharedJsonCache.get(cacheKey)
+    if (cachedResult !== undefined) {
+      return cachedResult
     }
   } catch (error) {
     logger.warn(`Failed to read JSON cache entry ${cacheKey} (${error})`)
