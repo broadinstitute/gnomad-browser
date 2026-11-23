@@ -142,7 +142,7 @@ export class JsonCache<T> {
 
   filePathFromCacheKey(key: string): string {
     const gzipExt = this.useCompression ? '.gz' : ''
-    const fileName = `${key.replace(/:/g, '-')}.json${gzipExt}`
+    const fileName = `${encodeURIComponent(key.replace(/:/g, '-'))}.json${gzipExt}`
     return join(this.json_cache_path, fileName)
   }
 
