@@ -1,4 +1,4 @@
-import { mkdtempSync } from 'fs'
+import { mkdtempSync, readdirSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { gzipSync } from 'zlib'
@@ -49,6 +49,26 @@ describe('JsonCache on the local filesystem', () => {
 
     await expect(jsonCache.get('gene:ENSG00000154358')).resolves.toBeUndefined()
     expect(logger.warn).not.toHaveBeenCalled()
+  })
+})
+
+describe('JsonCache file names', () => {
+  test('stores ordinary keys under their existing file names', async () => {
+    const directory = createTemporaryDirectory()
+    const jsonCache = new JsonCache(directory, true)
+
+    await jsonCache.set('production:gene:ENSG00000012048:GRCh38', { gene_id: 'ENSG00000012048' })
+
+    expect(readdirSync(directory)).toEqual(['production-gene-ENSG00000012048-GRCh38.json.gz'])
+  })
+
+  test('keeps a key containing path segments inside the cache directory', async () => {
+    const parentDirectory = createTemporaryDirectory()
+    const jsonCache = new JsonCache(join(parentDirectory, 'cache'))
+
+    await jsonCache.set('../outside', { gene_id: 'crafted' })
+
+    expect(readdirSync(parentDirectory)).toEqual(['cache'])
   })
 })
 
