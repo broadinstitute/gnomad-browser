@@ -128,4 +128,29 @@ describe('withCache with the JSON cache enabled for all genes', () => {
     await expect(fetchGeneWithCache()).resolves.toEqual({ gene_id: 'ENSG00000139618' })
     expect(fetchGene).toHaveBeenCalledTimes(1)
   })
+
+  test('does not write a JSON cache entry for a lookup that finds nothing', async () => {
+    const jsonCacheSet = jest.spyOn(JsonCache.prototype, 'set')
+    const fetchGene = jest.fn(async () => null)
+    const fetchGeneWithCache = withCache(fetchGene, () => 'gene:ENSG99999999999:GRCh38', {
+      jsonCacheEnableAll: true,
+    })
+
+    await expect(fetchGeneWithCache()).resolves.toBeNull()
+    expect(jsonCacheSet).not.toHaveBeenCalled()
+  })
+
+  test('fetches and replaces a JSON cache entry that holds null', async () => {
+    writeFileSync(join(jsonCachePath, 'test-gene-ENSG00000146648-GRCh38.json'), 'null')
+    const jsonCacheSet = jest.spyOn(JsonCache.prototype, 'set')
+    const fetchGene = jest.fn(async () => ({ gene_id: 'ENSG00000146648' }))
+    const fetchGeneWithCache = withCache(fetchGene, () => 'gene:ENSG00000146648:GRCh38', {
+      jsonCacheEnableAll: true,
+    })
+
+    await expect(fetchGeneWithCache()).resolves.toEqual({ gene_id: 'ENSG00000146648' })
+    await jsonCacheSet.mock.results[0].value
+    await expect(fetchGeneWithCache()).resolves.toEqual({ gene_id: 'ENSG00000146648' })
+    expect(fetchGene).toHaveBeenCalledTimes(1)
+  })
 })
