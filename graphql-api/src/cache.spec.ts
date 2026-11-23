@@ -83,6 +83,19 @@ describe('withCache with the JSON cache enabled for large genes only', () => {
 })
 
 describe('withCache with the JSON cache enabled for all genes', () => {
+  test('serves a fetched result from the JSON cache on later calls', async () => {
+    const jsonCacheSet = jest.spyOn(JsonCache.prototype, 'set')
+    const fetchGene = jest.fn(async () => ({ gene_id: 'ENSG00000169174' }))
+    const fetchGeneWithCache = withCache(fetchGene, () => 'gene:ENSG00000169174:GRCh38', {
+      jsonCacheEnableAll: true,
+    })
+
+    await expect(fetchGeneWithCache()).resolves.toEqual({ gene_id: 'ENSG00000169174' })
+    await jsonCacheSet.mock.results[0].value
+    await expect(fetchGeneWithCache()).resolves.toEqual({ gene_id: 'ENSG00000169174' })
+    expect(fetchGene).toHaveBeenCalledTimes(1)
+  })
+
   test('returns the fetched result and logs when the JSON cache write fails', async () => {
     const jsonCacheSet = jest
       .spyOn(JsonCache.prototype, 'set')
