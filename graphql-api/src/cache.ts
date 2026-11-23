@@ -96,6 +96,8 @@ const getJsonCache = (): JsonCache<unknown> => {
   return jsonCache
 }
 
+const isCacheableResult = (result: unknown) => result !== null && result !== undefined
+
 const fetchWithJsonCache = async (
   cacheKey: string,
   fetchUncached: () => Promise<unknown>,
@@ -104,7 +106,7 @@ const fetchWithJsonCache = async (
   const sharedJsonCache = getJsonCache()
   try {
     const cachedResult = await sharedJsonCache.get(cacheKey)
-    if (cachedResult !== undefined) {
+    if (isCacheableResult(cachedResult)) {
       return cachedResult
     }
   } catch (error) {
@@ -118,9 +120,11 @@ const fetchWithJsonCache = async (
 
   const result = await fetchUncached()
 
-  sharedJsonCache.set(cacheKey, result).catch((error) => {
-    logger.warn(`Failed to write JSON cache entry ${cacheKey} (${error})`)
-  })
+  if (isCacheableResult(result)) {
+    sharedJsonCache.set(cacheKey, result).catch((error) => {
+      logger.warn(`Failed to write JSON cache entry ${cacheKey} (${error})`)
+    })
+  }
 
   return result
 }
