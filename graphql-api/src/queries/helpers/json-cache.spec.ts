@@ -1,9 +1,9 @@
-import { mkdtempSync, readdirSync } from 'fs'
+import { mkdtempSync, promises as fsPromises, readdirSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { gzipSync } from 'zlib'
 
-import { beforeEach, describe, expect, jest, test } from '@jest/globals'
+import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals'
 
 import logger from '../../logger'
 import { JsonCache } from './json-cache'
@@ -21,6 +21,10 @@ const createStorageError = (code: number, message: string) =>
 
 beforeEach(() => {
   jest.clearAllMocks()
+})
+
+afterEach(() => {
+  jest.restoreAllMocks()
 })
 
 describe('JsonCache on the local filesystem', () => {
@@ -42,6 +46,27 @@ describe('JsonCache on the local filesystem', () => {
     await expect(jsonCache.get('gene:ENSG00000012048')).resolves.toEqual({
       gene_id: 'ENSG00000012048',
     })
+  })
+
+  test('keeps the previous entry, and leaves no partial file, when a write fails partway', async () => {
+    const directory = createTemporaryDirectory()
+    const jsonCache = new JsonCache(directory)
+    await jsonCache.set('gene:ENSG00000183091', { gene_id: 'ENSG00000183091', version: 1 })
+    const writeFile = fsPromises.writeFile.bind(fsPromises)
+    jest.spyOn(fsPromises, 'writeFile').mockImplementationOnce(async (path, data) => {
+      await writeFile(path, String(data).slice(0, 10))
+      throw new Error('No space left on device')
+    })
+
+    await expect(
+      jsonCache.set('gene:ENSG00000183091', { gene_id: 'ENSG00000183091', version: 2 })
+    ).rejects.toThrow('No space left on device')
+
+    await expect(jsonCache.get('gene:ENSG00000183091')).resolves.toEqual({
+      gene_id: 'ENSG00000183091',
+      version: 1,
+    })
+    expect(readdirSync(directory)).toEqual(['gene-ENSG00000183091.json'])
   })
 
   test('returns undefined without a warning for a key that was never written', async () => {
