@@ -1,3 +1,4 @@
+import { randomUUID } from 'crypto'
 import { promises as fs } from 'fs'
 import { join, dirname } from 'path'
 import { gzip, gunzip } from 'zlib'
@@ -28,17 +29,21 @@ export async function writeJsonToFile(
   path: string,
   useCompression = false
 ): Promise<void> {
+  // Readers must never see a partly written file, so write beside it and rename into place.
+  const temporaryPath = `${path}.${randomUUID()}.tmp`
   try {
     await createDirectoryIfNotExists(dirname(path))
     const jsonString = JSON.stringify(obj)
 
     if (useCompression) {
       const compressedData = await gzipAsync(jsonString)
-      await fs.writeFile(path, compressedData)
+      await fs.writeFile(temporaryPath, compressedData)
     } else {
-      await fs.writeFile(path, jsonString, 'utf8')
+      await fs.writeFile(temporaryPath, jsonString, 'utf8')
     }
+    await fs.rename(temporaryPath, path)
   } catch (err) {
+    await fs.rm(temporaryPath, { force: true })
     logger.warn(`Error writing JSON to file: ${err}`)
     throw err
   }
