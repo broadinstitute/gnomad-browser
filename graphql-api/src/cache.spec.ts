@@ -10,14 +10,33 @@ import { UserVisibleError } from './errors'
 import logger from './logger'
 import { JsonCache } from './queries/helpers/json-cache'
 
-jest.mock('./config', () => ({ REDIS_CACHE_PREFIX: 'test', CACHE_REQUEST_TIMEOUT: 1000 }))
+jest.mock('./config', () => ({
+  REDIS_CACHE_PREFIX: 'test',
+  REDIS_HOST: 'redis',
+  CACHE_REQUEST_TIMEOUT: 1000,
+}))
 jest.mock('./logger', () => ({ info: jest.fn(), warn: jest.fn() }))
+
+type RedisCallback = (error: Error | null, reply?: unknown) => void
+const mockRedisValues = new Map<string, string>()
+jest.mock('ioredis', () => ({
+  Redis: jest.fn(() => ({
+    get: ([key]: [string], callback: RedisCallback) =>
+      callback(null, mockRedisValues.get(key) ?? null),
+    set: ([key, value]: [string, string], callback: RedisCallback) => {
+      mockRedisValues.set(key, value)
+      callback(null, 'OK')
+    },
+    expire: (_: unknown, callback: RedisCallback) => callback(null, 1),
+  })),
+}))
 
 const jsonCachePath = mkdtempSync(join(tmpdir(), 'json-cache-'))
 config.JSON_CACHE_PATH = jsonCachePath
 
 beforeEach(() => {
   jest.clearAllMocks()
+  mockRedisValues.clear()
 })
 
 afterEach(() => {
@@ -37,6 +56,43 @@ describe('withCache with the JSON cache disabled', () => {
     })
 
     await expect(fetchGeneWithCache()).resolves.toEqual({ gene_id: 'ENSG00000141510' })
+    expect(fetchGene).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('withCache with Redis', () => {
+  test('serves a fetched result from Redis on later calls', async () => {
+    const fetchGene = jest.fn(async () => ({ gene_id: 'ENSG00000157764' }))
+    const fetchGeneWithCache = withCache(fetchGene, () => 'gene:ENSG00000157764:GRCh38', {
+      jsonCacheEnableAll: false,
+      jsonCacheLargeGenes: false,
+    })
+
+    await fetchGeneWithCache()
+    await expect(fetchGeneWithCache()).resolves.toEqual({ gene_id: 'ENSG00000157764' })
+    expect(fetchGene).toHaveBeenCalledTimes(1)
+  })
+
+  test('does not write a Redis entry for a lookup that finds nothing', async () => {
+    const fetchGene = jest.fn(async () => null)
+    const fetchGeneWithCache = withCache(fetchGene, () => 'gene:ENSG99999999999:GRCh38', {
+      jsonCacheEnableAll: false,
+      jsonCacheLargeGenes: false,
+    })
+
+    await expect(fetchGeneWithCache()).resolves.toBeNull()
+    expect(mockRedisValues.has('test:gene:ENSG99999999999:GRCh38')).toBe(false)
+  })
+
+  test('fetches instead of serving a null already stored in Redis', async () => {
+    mockRedisValues.set('test:gene:ENSG00000133703:GRCh38', 'null')
+    const fetchGene = jest.fn(async () => ({ gene_id: 'ENSG00000133703' }))
+    const fetchGeneWithCache = withCache(fetchGene, () => 'gene:ENSG00000133703:GRCh38', {
+      jsonCacheEnableAll: false,
+      jsonCacheLargeGenes: false,
+    })
+
+    await expect(fetchGeneWithCache()).resolves.toEqual({ gene_id: 'ENSG00000133703' })
     expect(fetchGene).toHaveBeenCalledTimes(1)
   })
 })
