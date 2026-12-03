@@ -88,6 +88,20 @@ describe('withCache with Redis', () => {
     expect(mockRedisValues.has('test:gene:ENSG99999999999:GRCh38')).toBe(false)
   })
 
+  test('fetches and replaces a Redis value that cannot be read', async () => {
+    mockRedisValues.set('test:gene:ENSG00000164362:GRCh38', '{"gene_id":')
+    const fetchGene = jest.fn(async () => ({ gene_id: 'ENSG00000164362' }))
+    const fetchGeneWithCache = withCache(fetchGene, () => 'gene:ENSG00000164362:GRCh38', {
+      jsonCacheEnableAll: false,
+      jsonCacheLargeGenes: false,
+    })
+
+    await expect(fetchGeneWithCache()).resolves.toEqual({ gene_id: 'ENSG00000164362' })
+    expect(mockRedisValues.get('test:gene:ENSG00000164362:GRCh38')).toBe(
+      JSON.stringify({ gene_id: 'ENSG00000164362' })
+    )
+  })
+
   test('fetches instead of serving a null already stored in Redis', async () => {
     mockRedisValues.set('test:gene:ENSG00000133703:GRCh38', 'null')
     const fetchGene = jest.fn(async () => ({ gene_id: 'ENSG00000133703' }))
