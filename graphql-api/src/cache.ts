@@ -17,15 +17,28 @@ export type DataCacheLookupSource = 'redis' | 'jsonCache' | 'uncachedFetch'
 
 type DataCacheLookupOutcome = DataCacheLookupSource | 'failed'
 
+type DataCacheLookup = { result: unknown; servedFrom: DataCacheLookupSource }
+
 type WithCacheOptions = {
   expiration?: number
   jsonCacheEnableAll?: boolean
   jsonCacheLargeGenes?: boolean
+  jsonCacheGenes?: boolean
+  // Opts this query in to JSON_CACHE_GENES: on a Redis miss, read the JSON cache before fetching.
+  jsonCacheBehindRedis?: boolean
 }
 
-let fetchCacheValue = () => Promise.resolve(null)
-let setCacheValue = () => Promise.resolve()
-let setCacheExpiration = () => Promise.resolve()
+type RedisCache = {
+  get: (key: string) => Promise<string | null>
+  set: (key: string, value: string, expirationSeconds: number) => Promise<unknown>
+  expire: (key: string, expirationSeconds: number) => Promise<unknown>
+}
+
+let redisCache: RedisCache = {
+  get: () => Promise.resolve(null),
+  set: () => Promise.resolve(),
+  expire: () => Promise.resolve(),
+}
 
 let readCacheDb: Redis | undefined
 let writeCacheDb: Redis | undefined
@@ -70,18 +83,24 @@ if (config.REDIS_HOST) {
       ])
   }
 
-  fetchCacheValue = withTimeout(
+  const fetchCacheValue = withTimeout(
     promisify(readCacheDb.get).bind(readCacheDb),
     config.CACHE_REQUEST_TIMEOUT
   )
-  setCacheValue = withTimeout(
+  const setCacheValue = withTimeout(
     promisify(writeCacheDb.set).bind(writeCacheDb),
     config.CACHE_REQUEST_TIMEOUT
   )
-  setCacheExpiration = withTimeout(
+  const setCacheExpiration = withTimeout(
     promisify(writeCacheDb.expire).bind(writeCacheDb),
     config.CACHE_REQUEST_TIMEOUT
   )
+
+  redisCache = {
+    get: (key) => fetchCacheValue([key]) as Promise<string | null>,
+    set: (key, value, expirationSeconds) => setCacheValue([key, value, 'EX', expirationSeconds]),
+    expire: (key, expirationSeconds) => setCacheExpiration([key, expirationSeconds]),
+  }
 } else {
   logger.warn('No redis configured for caching')
 }
@@ -142,7 +161,7 @@ const fetchWithJsonCache = async (
   cacheKey: string,
   fetchUncached: () => Promise<unknown>,
   { isTooLargeToFetchUncached }: { isTooLargeToFetchUncached: boolean }
-): Promise<{ result: unknown; servedFrom: DataCacheLookupSource }> => {
+): Promise<DataCacheLookup> => {
   const sharedJsonCache = getJsonCache()
   try {
     // The GCS client retries for up to 10 minutes by default, which would hold the request.
@@ -175,32 +194,30 @@ const fetchWithJsonCache = async (
 
 const fetchWithRedisCache = async (
   cacheKey: string,
-  fetchUncached: () => Promise<unknown>,
+  lookUpOnMiss: () => Promise<DataCacheLookup>,
   expiration: number
-): Promise<{ result: unknown; servedFrom: DataCacheLookupSource }> => {
-  let cachedResult = null
+): Promise<DataCacheLookup> => {
+  let parsedCachedResult = null
   try {
-    // @ts-expect-error TS(2554) FIXME: Expected 0 arguments, but got 1.
-    cachedResult = await fetchCacheValue([cacheKey])
+    const cachedResult = await redisCache.get(cacheKey)
+    parsedCachedResult = cachedResult ? JSON.parse(cachedResult) : null
   } catch (error) {
     logger.warn(`Failed to fetch cached value (${error})`)
   }
-  if (cachedResult) {
-    // @ts-expect-error TS(2554) FIXME: Expected 0 arguments, but got 1.
-    setCacheExpiration([cacheKey, expiration]).catch(() => {})
-    return { result: JSON.parse(cachedResult), servedFrom: 'redis' }
+  if (isCacheableResult(parsedCachedResult)) {
+    redisCache.expire(cacheKey, expiration).catch(() => {})
+    return { result: parsedCachedResult, servedFrom: 'redis' }
   }
 
-  const result = await fetchUncached()
+  const { result, servedFrom } = await lookUpOnMiss()
 
-  if (expiration) {
-    // @ts-expect-error TS(2554) FIXME: Expected 0 arguments, but got 1.
-    setCacheValue([cacheKey, JSON.stringify(result), 'EX', expiration]).catch((error) => {
+  if (expiration && isCacheableResult(result)) {
+    redisCache.set(cacheKey, JSON.stringify(result), expiration).catch((error) => {
       logger.warn(`Failed to cache value (${error})`)
     })
   }
 
-  return { result, servedFrom: 'uncachedFetch' }
+  return { result, servedFrom }
 }
 
 export const withCache = (
@@ -212,6 +229,8 @@ export const withCache = (
     expiration = 3600,
     jsonCacheLargeGenes = config.JSON_CACHE_LARGE_GENES,
     jsonCacheEnableAll = config.JSON_CACHE_ENABLE_ALL,
+    jsonCacheGenes = config.JSON_CACHE_GENES,
+    jsonCacheBehindRedis = false,
   } = options
 
   const redisCachePrefix = config.REDIS_CACHE_PREFIX
@@ -232,14 +251,29 @@ export const withCache = (
       }
     }
 
+    const lookUp = (): Promise<DataCacheLookup> => {
+      if (jsonCacheEnableAll || (jsonCacheLargeGenes && isLargeGene)) {
+        return fetchWithJsonCache(cacheKey, fetchUncached, {
+          isTooLargeToFetchUncached: isLargeGene,
+        })
+      }
+      if (jsonCacheGenes && jsonCacheBehindRedis) {
+        return fetchWithRedisCache(
+          cacheKey,
+          () => fetchWithJsonCache(cacheKey, fetchUncached, { isTooLargeToFetchUncached: false }),
+          expiration
+        )
+      }
+      return fetchWithRedisCache(
+        cacheKey,
+        async () => ({ result: await fetchUncached(), servedFrom: 'uncachedFetch' }),
+        expiration
+      )
+    }
+
     let outcome: DataCacheLookupOutcome = 'failed'
     try {
-      const { result, servedFrom } =
-        jsonCacheEnableAll || (jsonCacheLargeGenes && isLargeGene)
-          ? await fetchWithJsonCache(cacheKey, fetchUncached, {
-              isTooLargeToFetchUncached: isLargeGene,
-            })
-          : await fetchWithRedisCache(cacheKey, fetchUncached, expiration)
+      const { result, servedFrom } = await lookUp()
       outcome = servedFrom
       return result
     } finally {

@@ -14,7 +14,7 @@ const loadConfigWithEnv = (env: Record<string, string>) => {
 }
 
 describe('config', () => {
-  test.each(['JSON_CACHE_LARGE_GENES', 'JSON_CACHE_ENABLE_ALL'])(
+  test.each(['JSON_CACHE_LARGE_GENES', 'JSON_CACHE_ENABLE_ALL', 'JSON_CACHE_GENES'])(
     'rejects %s without JSON_CACHE_PATH',
     async (jsonCacheFlag) => {
       await expect(loadConfigWithEnv({ [jsonCacheFlag]: 'true' })).rejects.toThrow(
@@ -22,6 +22,26 @@ describe('config', () => {
       )
     }
   )
+
+  test('rejects JSON_CACHE_ENABLE_ALL together with JSON_CACHE_GENES', async () => {
+    await expect(
+      loadConfigWithEnv({
+        JSON_CACHE_ENABLE_ALL: 'true',
+        JSON_CACHE_GENES: 'true',
+        JSON_CACHE_PATH: 'gs://bucket/cache',
+      })
+    ).rejects.toThrow('JSON_CACHE_ENABLE_ALL and JSON_CACHE_GENES cannot both be set')
+  })
+
+  test('accepts JSON_CACHE_LARGE_GENES together with JSON_CACHE_GENES', async () => {
+    await expect(
+      loadConfigWithEnv({
+        JSON_CACHE_LARGE_GENES: 'true',
+        JSON_CACHE_GENES: 'true',
+        JSON_CACHE_PATH: 'gs://bucket/cache',
+      })
+    ).resolves.toBeUndefined()
+  })
 
   test('accepts a JSON cache flag with JSON_CACHE_PATH', async () => {
     await expect(
