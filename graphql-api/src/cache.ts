@@ -103,6 +103,14 @@ const getJsonCache = (): JsonCache<unknown> => {
 
 const isCacheableResult = (result: unknown) => result !== null && result !== undefined
 
+const rejectAfterTimeout = <T>(promise: Promise<T>, timeoutMs: number): Promise<T> => {
+  let timer: NodeJS.Timeout | undefined
+  const timeout = new Promise<never>((_resolve, reject) => {
+    timer = setTimeout(() => reject(new Error(`Timed out after ${timeoutMs} ms`)), timeoutMs)
+  })
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer))
+}
+
 const logDataCacheLookup = ({
   cacheKey,
   servedFrom,
@@ -137,7 +145,13 @@ const fetchWithJsonCache = async (
 ): Promise<{ result: unknown; servedFrom: DataCacheLookupSource }> => {
   const sharedJsonCache = getJsonCache()
   try {
-    const cachedResult = await sharedJsonCache.get(cacheKey)
+    // The GCS client retries for up to 10 minutes by default, which would hold the request.
+    const cachedResult = await rejectAfterTimeout(
+      sharedJsonCache.get(cacheKey),
+      isTooLargeToFetchUncached
+        ? config.JSON_CACHE_LARGE_GENE_READ_TIMEOUT
+        : config.JSON_CACHE_READ_TIMEOUT
+    )
     if (isCacheableResult(cachedResult)) {
       return { result: cachedResult, servedFrom: 'jsonCache' }
     }
