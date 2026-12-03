@@ -71,6 +71,12 @@ if (
   throw new Error('Please disable Redis and JSON data caches in Parquet-only mode')
 }
 
+if ((config.JSON_CACHE_ENABLE_ALL || config.JSON_CACHE_LARGE_GENES) && !config.JSON_CACHE_PATH) {
+  throw new Error(
+    'JSON_CACHE_PATH is required when JSON_CACHE_ENABLE_ALL or JSON_CACHE_LARGE_GENES is set'
+  )
+}
+
 const requiredConfig = config.PARQUET_ONLY ? ['PARQUET_DATA_ROOT'] : ['ELASTICSEARCH_URL']
 
 for (const setting of requiredConfig) {
