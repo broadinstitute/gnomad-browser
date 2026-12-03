@@ -204,7 +204,7 @@ export const _fetchCoverageForGene = async (esClient: any, datasetId: any, gene:
 export const fetchCoverageForGene = withCache(
   _fetchCoverageForGene,
   (_: any, datasetId: any, gene: any) => `coverage:${datasetId}:gene:${gene.gene_id}`,
-  { expiration: 604800 }
+  { expiration: 604800, jsonCacheBehindRedis: true }
 )
 
 // ================================================================================================
