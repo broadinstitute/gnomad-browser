@@ -220,15 +220,16 @@ const fetchWithRedisCache = async (
   } catch (error) {
     logger.warn(`Failed to fetch cached value (${error})`)
   }
-  if (cachedResult) {
+  const parsedCachedResult = cachedResult ? JSON.parse(cachedResult) : null
+  if (isCacheableResult(parsedCachedResult)) {
     // @ts-expect-error TS(2554) FIXME: Expected 0 arguments, but got 1.
     setCacheExpiration([cacheKey, expiration]).catch(() => {})
-    return { result: JSON.parse(cachedResult), servedFrom: 'redis' }
+    return { result: parsedCachedResult, servedFrom: 'redis' }
   }
 
   const result = await fetchUncached()
 
-  if (expiration) {
+  if (expiration && isCacheableResult(result)) {
     // @ts-expect-error TS(2554) FIXME: Expected 0 arguments, but got 1.
     setCacheValue([cacheKey, JSON.stringify(result), 'EX', expiration]).catch((error) => {
       logger.warn(`Failed to cache value (${error})`)
