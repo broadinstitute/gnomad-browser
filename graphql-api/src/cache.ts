@@ -232,13 +232,13 @@ const fetchWithRedisCache = async (
   lookUpOnMiss: () => Promise<DataCacheLookup>,
   expiration: number
 ): Promise<DataCacheLookup> => {
-  let cachedResult = null
+  let parsedCachedResult = null
   try {
-    cachedResult = await redisCache.get(cacheKey)
+    const cachedResult = await redisCache.get(cacheKey)
+    parsedCachedResult = cachedResult ? JSON.parse(cachedResult) : null
   } catch (error) {
     logger.warn(`Failed to fetch cached value (${error})`)
   }
-  const parsedCachedResult = cachedResult ? JSON.parse(cachedResult) : null
   if (isCacheableResult(parsedCachedResult)) {
     redisCache.expire(cacheKey, expiration).catch(() => {})
     return { result: parsedCachedResult, servedFrom: 'redis' }
