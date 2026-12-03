@@ -3,13 +3,19 @@ import { promisify } from 'util'
 import { Redis } from 'ioredis'
 
 import config from './config'
+import { UserVisibleError } from './errors'
 import logger from './logger'
 import { JsonCache } from './queries/helpers/json-cache'
 import largeGenes from './queries/helpers/large-genes'
+import { getRequestContext } from './request-context'
 
 type AsyncCacheFunction = (...args: any[]) => Promise<any>
 
 type keyFunction = (...args: any[]) => string
+
+export type DataCacheLookupSource = 'redis' | 'jsonCache' | 'uncachedFetch'
+
+type DataCacheLookupOutcome = DataCacheLookupSource | 'failed'
 
 type WithCacheOptions = {
   expiration?: number
@@ -86,6 +92,105 @@ export const closeCache = async () => {
   }
 }
 
+let jsonCache: JsonCache<unknown> | undefined
+
+const getJsonCache = (): JsonCache<unknown> => {
+  if (!jsonCache) {
+    jsonCache = new JsonCache(config.JSON_CACHE_PATH, config.JSON_CACHE_COMPRESSION)
+  }
+  return jsonCache
+}
+
+const isCacheableResult = (result: unknown) => result !== null && result !== undefined
+
+const logDataCacheLookup = ({
+  cacheKey,
+  servedFrom,
+  isLargeGene,
+  durationMs,
+  cacheReadMs,
+  uncachedFetchMs,
+}: {
+  cacheKey: string
+  servedFrom: DataCacheLookupOutcome
+  isLargeGene: boolean
+  durationMs: number
+  cacheReadMs: number
+  uncachedFetchMs: number | undefined
+}) => {
+  logger.info({
+    requestId: getRequestContext()?.requestId,
+    event: 'dataCacheLookup',
+    cacheKey,
+    servedFrom,
+    isLargeGene,
+    durationMs,
+    cacheReadMs,
+    uncachedFetchMs,
+  })
+}
+
+const fetchWithJsonCache = async (
+  cacheKey: string,
+  fetchUncached: () => Promise<unknown>,
+  { isTooLargeToFetchUncached }: { isTooLargeToFetchUncached: boolean }
+): Promise<{ result: unknown; servedFrom: DataCacheLookupSource }> => {
+  const sharedJsonCache = getJsonCache()
+  try {
+    const cachedResult = await sharedJsonCache.get(cacheKey)
+    if (isCacheableResult(cachedResult)) {
+      return { result: cachedResult, servedFrom: 'jsonCache' }
+    }
+  } catch (error) {
+    logger.warn(`Failed to read JSON cache entry ${cacheKey} (${error})`)
+    if (isTooLargeToFetchUncached) {
+      throw new UserVisibleError(
+        'Data for this gene is too large to load without the cache, which is unavailable. Try again later.'
+      )
+    }
+  }
+
+  const result = await fetchUncached()
+
+  if (isCacheableResult(result)) {
+    sharedJsonCache.set(cacheKey, result).catch((error) => {
+      logger.warn(`Failed to write JSON cache entry ${cacheKey} (${error})`)
+    })
+  }
+
+  return { result, servedFrom: 'uncachedFetch' }
+}
+
+const fetchWithRedisCache = async (
+  cacheKey: string,
+  fetchUncached: () => Promise<unknown>,
+  expiration: number
+): Promise<{ result: unknown; servedFrom: DataCacheLookupSource }> => {
+  let cachedResult = null
+  try {
+    // @ts-expect-error TS(2554) FIXME: Expected 0 arguments, but got 1.
+    cachedResult = await fetchCacheValue([cacheKey])
+  } catch (error) {
+    logger.warn(`Failed to fetch cached value (${error})`)
+  }
+  if (cachedResult) {
+    // @ts-expect-error TS(2554) FIXME: Expected 0 arguments, but got 1.
+    setCacheExpiration([cacheKey, expiration]).catch(() => {})
+    return { result: JSON.parse(cachedResult), servedFrom: 'redis' }
+  }
+
+  const result = await fetchUncached()
+
+  if (expiration) {
+    // @ts-expect-error TS(2554) FIXME: Expected 0 arguments, but got 1.
+    setCacheValue([cacheKey, JSON.stringify(result), 'EX', expiration]).catch((error) => {
+      logger.warn(`Failed to cache value (${error})`)
+    })
+  }
+
+  return { result, servedFrom: 'uncachedFetch' }
+}
+
 export const withCache = (
   fn: AsyncCacheFunction,
   keyFn: keyFunction,
@@ -99,62 +204,42 @@ export const withCache = (
 
   const redisCachePrefix = config.REDIS_CACHE_PREFIX
 
-  return async (...args: any[]) => {
+  return async (...args: any[]): ReturnType<AsyncCacheFunction> => {
     const unscopedCacheKey = keyFn(...args)
     const cacheKey = `${redisCachePrefix}:${unscopedCacheKey}`
-
-    if (jsonCacheEnableAll) {
-      const json_cache = new JsonCache(config.JSON_CACHE_PATH, config.JSON_CACHE_COMPRESSION)
-      if (await json_cache.exists(cacheKey)) {
-        return json_cache.get(cacheKey)
-      }
-
-      const result = await fn(...args)
-
-      json_cache.set(cacheKey, result)
-
-      return result
-    }
-
-    if (jsonCacheLargeGenes) {
-      const isLargeGene = largeGenes.some((g) => cacheKey.includes(g))
-
-      if (isLargeGene) {
-        const json_cache = new JsonCache(config.JSON_CACHE_PATH, config.JSON_CACHE_COMPRESSION)
-        if (await json_cache.exists(cacheKey)) {
-          return json_cache.get(cacheKey)
-        }
-
-        const result = await fn(...args)
-
-        json_cache.set(cacheKey, result)
-
-        return result
+    const startedAt = performance.now()
+    const isLargeGene = largeGenes.some((g) => cacheKey.includes(g))
+    let uncachedFetchStartedAt: number | undefined
+    let uncachedFetchMs: number | undefined
+    const fetchUncached = async () => {
+      uncachedFetchStartedAt = performance.now()
+      try {
+        return await fn(...args)
+      } finally {
+        uncachedFetchMs = performance.now() - uncachedFetchStartedAt
       }
     }
 
-    let cachedResult = null
+    let outcome: DataCacheLookupOutcome = 'failed'
     try {
-      // @ts-expect-error TS(2554) FIXME: Expected 0 arguments, but got 1.
-      cachedResult = await fetchCacheValue([cacheKey])
-    } catch (error) {
-      logger.warn(`Failed to fetch cached value (${error})`)
-    }
-    if (cachedResult) {
-      // @ts-expect-error TS(2554) FIXME: Expected 0 arguments, but got 1.
-      setCacheExpiration([cacheKey, expiration]).catch(() => {})
-      return JSON.parse(cachedResult)
-    }
-
-    const result = await fn(...args)
-
-    if (expiration) {
-      // @ts-expect-error TS(2554) FIXME: Expected 0 arguments, but got 1.
-      setCacheValue([cacheKey, JSON.stringify(result), 'EX', expiration]).catch((error) => {
-        logger.warn(`Failed to cache value (${error})`)
+      const { result, servedFrom } =
+        jsonCacheEnableAll || (jsonCacheLargeGenes && isLargeGene)
+          ? await fetchWithJsonCache(cacheKey, fetchUncached, {
+              isTooLargeToFetchUncached: isLargeGene,
+            })
+          : await fetchWithRedisCache(cacheKey, fetchUncached, expiration)
+      outcome = servedFrom
+      return result
+    } finally {
+      const finishedAt = performance.now()
+      logDataCacheLookup({
+        cacheKey,
+        servedFrom: outcome,
+        isLargeGene,
+        durationMs: finishedAt - startedAt,
+        cacheReadMs: (uncachedFetchStartedAt ?? finishedAt) - startedAt,
+        uncachedFetchMs,
       })
     }
-
-    return result
   }
 }

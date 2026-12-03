@@ -1,11 +1,14 @@
+import { randomUUID } from 'crypto'
 import { promises as fs } from 'fs'
 import { join, dirname } from 'path'
 import { gzip, gunzip } from 'zlib'
 import { promisify } from 'util'
 
-import { Storage, Bucket } from '@google-cloud/storage'
+import { Storage, Bucket, File } from '@google-cloud/storage'
 
 import logger from '../../logger'
+
+const GCS_NOT_FOUND_STATUS = 404
 
 const gzipAsync = promisify(gzip)
 const gunzipAsync = promisify(gunzip)
@@ -26,23 +29,30 @@ export async function writeJsonToFile(
   path: string,
   useCompression = false
 ): Promise<void> {
+  // Readers must never see a partly written file, so write beside it and rename into place.
+  const temporaryPath = `${path}.${randomUUID()}.tmp`
   try {
-    createDirectoryIfNotExists(dirname(path))
+    await createDirectoryIfNotExists(dirname(path))
     const jsonString = JSON.stringify(obj)
 
     if (useCompression) {
       const compressedData = await gzipAsync(jsonString)
-      await fs.writeFile(path, compressedData)
+      await fs.writeFile(temporaryPath, compressedData)
     } else {
-      await fs.writeFile(path, jsonString, 'utf8')
+      await fs.writeFile(temporaryPath, jsonString, 'utf8')
     }
+    await fs.rename(temporaryPath, path)
   } catch (err) {
+    await fs.rm(temporaryPath, { force: true })
     logger.warn(`Error writing JSON to file: ${err}`)
     throw err
   }
 }
 
-export async function readJsonFromFile<T>(path: string, useCompression = false): Promise<T> {
+export async function readJsonFromFile<T>(
+  path: string,
+  useCompression = false
+): Promise<T | undefined> {
   try {
     if (useCompression) {
       const data = await fs.readFile(path)
@@ -52,17 +62,11 @@ export async function readJsonFromFile<T>(path: string, useCompression = false):
     const data = await fs.readFile(path, 'utf8')
     return JSON.parse(data) as T
   } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === 'ENOENT') {
+      return undefined
+    }
     logger.warn(`Error reading JSON to file: ${err}`)
     throw err
-  }
-}
-
-async function fileExists(path: string): Promise<boolean> {
-  try {
-    await fs.access(path)
-    return true
-  } catch (err) {
-    return false
   }
 }
 
@@ -83,25 +87,32 @@ export async function writeJsonToFileGcs(
   }
 }
 
+const downloadIfExists = async (file: File): Promise<Buffer | undefined> => {
+  try {
+    const [contents] = await file.download()
+    return contents
+  } catch (error) {
+    if ((error as { code?: unknown } | null)?.code === GCS_NOT_FOUND_STATUS) {
+      return undefined
+    }
+    throw error
+  }
+}
+
 export async function readJsonFromFileGcs<T>(
   path: string,
   bucket: Bucket,
   useCompression = false
-): Promise<T> {
-  const file = bucket.file(path)
-  const [maybeCompressedContents] = await file.download()
+): Promise<T | undefined> {
+  const maybeCompressedContents = await downloadIfExists(bucket.file(path))
+  if (maybeCompressedContents === undefined) {
+    return undefined
+  }
   if (useCompression) {
     const contents = await gunzipAsync(maybeCompressedContents)
     return JSON.parse(contents.toString('utf-8'))
   }
   return JSON.parse(maybeCompressedContents.toString('utf-8'))
-}
-
-async function fileExistsGcs(path: string, bucket: Bucket): Promise<boolean> {
-  const file = bucket.file(path)
-  const [exists] = await file.exists()
-  logger.info(`Key ${path} ${exists ? 'exists' : 'does not exist'} in cache`)
-  return exists
 }
 
 function extractBucketName(gcsPath: string): string | null {
@@ -136,7 +147,7 @@ export class JsonCache<T> {
 
   filePathFromCacheKey(key: string): string {
     const gzipExt = this.useCompression ? '.gz' : ''
-    const fileName = `${key.replace(/:/g, '-')}.json${gzipExt}`
+    const fileName = `${encodeURIComponent(key.replace(/:/g, '-'))}.json${gzipExt}`
     return join(this.json_cache_path, fileName)
   }
 
@@ -177,22 +188,9 @@ export class JsonCache<T> {
   }
 
   async get(key: string): Promise<T | undefined> {
-    logger.info(`Cache hit ${key}`)
     const filePath = this.filePathFromCacheKey(key)
-    if (this.bucket) {
-      return readJsonFromFileGcs(filePath, this.bucket, this.useCompression)
-    }
-
-    return readJsonFromFile(filePath, this.useCompression)
-  }
-
-  async exists(key: string): Promise<boolean> {
-    const filePath = this.filePathFromCacheKey(key)
-
-    if (this.bucket) {
-      return fileExistsGcs(filePath, this.bucket)
-    }
-
-    return fileExists(filePath)
+    return this.bucket
+      ? readJsonFromFileGcs<T>(filePath, this.bucket, this.useCompression)
+      : readJsonFromFile<T>(filePath, this.useCompression)
   }
 }
