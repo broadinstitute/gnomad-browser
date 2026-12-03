@@ -130,7 +130,7 @@ const _fetchVariantsByGene = (esClient: any, datasetId: DatasetId, gene: any) =>
 export const fetchVariantsByGene = withCache(
   _fetchVariantsByGene,
   (_: any, datasetId: DatasetId, gene: any) => `variants:${datasetId}:gene:${gene.gene_id}`,
-  { expiration: 604800 }
+  { expiration: 604800, jsonCacheBehindRedis: true }
 )
 
 export const fetchVariantsByRegion = (esClient: any, datasetId: DatasetId, region: any) => {

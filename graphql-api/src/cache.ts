@@ -23,6 +23,9 @@ type WithCacheOptions = {
   expiration?: number
   jsonCacheEnableAll?: boolean
   jsonCacheLargeGenes?: boolean
+  jsonCacheGenes?: boolean
+  // Opts this query in to JSON_CACHE_GENES: on a Redis miss, read the JSON cache before fetching.
+  jsonCacheBehindRedis?: boolean
 }
 
 type RedisCache = {
@@ -226,6 +229,8 @@ export const withCache = (
     expiration = 3600,
     jsonCacheLargeGenes = config.JSON_CACHE_LARGE_GENES,
     jsonCacheEnableAll = config.JSON_CACHE_ENABLE_ALL,
+    jsonCacheGenes = config.JSON_CACHE_GENES,
+    jsonCacheBehindRedis = false,
   } = options
 
   const redisCachePrefix = config.REDIS_CACHE_PREFIX
@@ -246,18 +251,29 @@ export const withCache = (
       }
     }
 
+    const lookUp = (): Promise<DataCacheLookup> => {
+      if (jsonCacheEnableAll || (jsonCacheLargeGenes && isLargeGene)) {
+        return fetchWithJsonCache(cacheKey, fetchUncached, {
+          isTooLargeToFetchUncached: isLargeGene,
+        })
+      }
+      if (jsonCacheGenes && jsonCacheBehindRedis) {
+        return fetchWithRedisCache(
+          cacheKey,
+          () => fetchWithJsonCache(cacheKey, fetchUncached, { isTooLargeToFetchUncached: false }),
+          expiration
+        )
+      }
+      return fetchWithRedisCache(
+        cacheKey,
+        async () => ({ result: await fetchUncached(), servedFrom: 'uncachedFetch' }),
+        expiration
+      )
+    }
+
     let outcome: DataCacheLookupOutcome = 'failed'
     try {
-      const { result, servedFrom } =
-        jsonCacheEnableAll || (jsonCacheLargeGenes && isLargeGene)
-          ? await fetchWithJsonCache(cacheKey, fetchUncached, {
-              isTooLargeToFetchUncached: isLargeGene,
-            })
-          : await fetchWithRedisCache(
-              cacheKey,
-              async () => ({ result: await fetchUncached(), servedFrom: 'uncachedFetch' }),
-              expiration
-            )
+      const { result, servedFrom } = await lookUp()
       outcome = servedFrom
       return result
     } finally {
