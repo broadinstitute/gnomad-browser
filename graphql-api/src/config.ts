@@ -47,6 +47,7 @@ const config: Record<string, any> = {
   JSON_CACHE_PATH: env.JSON_CACHE_PATH,
   JSON_CACHE_ENABLE_ALL: env.JSON_CACHE_ENABLE_ALL === 'true' || false,
   JSON_CACHE_LARGE_GENES: env.JSON_CACHE_LARGE_GENES === 'true' || false,
+  JSON_CACHE_GENES: env.JSON_CACHE_GENES === 'true' || false,
   JSON_CACHE_COMPRESSION: env.JSON_CACHE_COMPRESSION === 'true' || false,
   JSON_CACHE_READ_TIMEOUT: JSON.parse(env.JSON_CACHE_READ_TIMEOUT || '10') * 1000,
   JSON_CACHE_LARGE_GENE_READ_TIMEOUT:
@@ -69,14 +70,20 @@ if (config.PARQUET_ONLY && !config.PARQUET_DATA_STORE_ENABLED) {
 
 if (
   config.PARQUET_ONLY &&
-  (config.REDIS_HOST || config.JSON_CACHE_ENABLE_ALL || config.JSON_CACHE_LARGE_GENES)
+  (config.REDIS_HOST ||
+    config.JSON_CACHE_ENABLE_ALL ||
+    config.JSON_CACHE_LARGE_GENES ||
+    config.JSON_CACHE_GENES)
 ) {
   throw new Error('Please disable Redis and JSON data caches in Parquet-only mode')
 }
 
-if ((config.JSON_CACHE_ENABLE_ALL || config.JSON_CACHE_LARGE_GENES) && !config.JSON_CACHE_PATH) {
+if (
+  (config.JSON_CACHE_ENABLE_ALL || config.JSON_CACHE_LARGE_GENES || config.JSON_CACHE_GENES) &&
+  !config.JSON_CACHE_PATH
+) {
   throw new Error(
-    'JSON_CACHE_PATH is required when JSON_CACHE_ENABLE_ALL or JSON_CACHE_LARGE_GENES is set'
+    'JSON_CACHE_PATH is required when JSON_CACHE_ENABLE_ALL, JSON_CACHE_LARGE_GENES or JSON_CACHE_GENES is set'
   )
 }
 

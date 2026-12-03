@@ -14,7 +14,7 @@ const loadConfigWithEnv = (env: Record<string, string>) => {
 }
 
 describe('config', () => {
-  test.each(['JSON_CACHE_LARGE_GENES', 'JSON_CACHE_ENABLE_ALL'])(
+  test.each(['JSON_CACHE_LARGE_GENES', 'JSON_CACHE_ENABLE_ALL', 'JSON_CACHE_GENES'])(
     'rejects %s without JSON_CACHE_PATH',
     async (jsonCacheFlag) => {
       await expect(loadConfigWithEnv({ [jsonCacheFlag]: 'true' })).rejects.toThrow(

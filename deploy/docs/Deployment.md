@@ -80,7 +80,7 @@ Should be set when running the API server.
 `JSON_CACHE_PATH`
 
 - Description: Specifies the directory path where JSON files should be written.
-- Usage: Required when `JSON_CACHE_ENABLE_ALL` or `JSON_CACHE_LARGE_GENES` is set; the API refuses to start without it. If this path includes gs://, the system will utilize Google Cloud Storage (GCS) for storing the JSON files, and the path must name a folder in the bucket (`gs://bucket_name/folder`, not `gs://bucket_name`). Otherwise, it defaults to using local file storage.
+- Usage: Required when `JSON_CACHE_ENABLE_ALL`, `JSON_CACHE_LARGE_GENES` or `JSON_CACHE_GENES` is set; the API refuses to start without it. If this path includes gs://, the system will utilize Google Cloud Storage (GCS) for storing the JSON files, and the path must name a folder in the bucket (`gs://bucket_name/folder`, not `gs://bucket_name`). Otherwise, it defaults to using local file storage.
 - Example Value: /path/to/cache or gs://bucket_name/path/to/cache
 
 `JSON_CACHE_ENABLE_ALL`
@@ -93,6 +93,12 @@ Should be set when running the API server.
 
 - Description: Controls the caching behavior specifically for large genes.
 - Usage: When set to true, only large genes listed in the `large-genes.ts` file will be cached. This can be useful for getting extremely large genes like TTN to load.
+- Example Value: true or false
+
+`JSON_CACHE_GENES`
+
+- Description: Puts the JSON cache behind Redis for the variants and coverage of a gene. On a Redis miss, the API reads the JSON cache, then Elasticsearch, and stores the result in both caches.
+- Usage: Requires `JSON_CACHE_LARGE_GENES`, so large genes stay out of Redis, and cannot be combined with `JSON_CACHE_ENABLE_ALL`, which bypasses Redis; the API refuses to start otherwise.
 - Example Value: true or false
 
 `JSON_CACHE_COMPRESSION`
