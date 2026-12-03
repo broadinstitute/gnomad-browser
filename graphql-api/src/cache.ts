@@ -17,6 +17,8 @@ export type DataCacheLookupSource = 'redis' | 'jsonCache' | 'uncachedFetch'
 
 type DataCacheLookupOutcome = DataCacheLookupSource | 'failed'
 
+type DataCacheLookup = { result: unknown; servedFrom: DataCacheLookupSource }
+
 type WithCacheOptions = {
   expiration?: number
   jsonCacheEnableAll?: boolean
@@ -191,7 +193,7 @@ const fetchWithJsonCache = async (
   cacheKey: string,
   fetchUncached: () => Promise<unknown>,
   { isTooLargeToFetchUncached }: { isTooLargeToFetchUncached: boolean }
-): Promise<{ result: unknown; servedFrom: DataCacheLookupSource }> => {
+): Promise<DataCacheLookup> => {
   const sharedJsonCache = getJsonCache()
   try {
     // The GCS client's budget covers only the download; this also bounds decompression and parsing.
@@ -224,9 +226,9 @@ const fetchWithJsonCache = async (
 
 const fetchWithRedisCache = async (
   cacheKey: string,
-  fetchUncached: () => Promise<unknown>,
+  lookUpOnMiss: () => Promise<DataCacheLookup>,
   expiration: number
-): Promise<{ result: unknown; servedFrom: DataCacheLookupSource }> => {
+): Promise<DataCacheLookup> => {
   let cachedResult = null
   try {
     cachedResult = await redisCache.get(cacheKey)
@@ -239,7 +241,7 @@ const fetchWithRedisCache = async (
     return { result: parsedCachedResult, servedFrom: 'redis' }
   }
 
-  const result = await fetchUncached()
+  const { result, servedFrom } = await lookUpOnMiss()
 
   if (expiration && isCacheableResult(result)) {
     redisCache.set(cacheKey, JSON.stringify(result), expiration).catch((error) => {
@@ -247,7 +249,7 @@ const fetchWithRedisCache = async (
     })
   }
 
-  return { result, servedFrom: 'uncachedFetch' }
+  return { result, servedFrom }
 }
 
 export const withCache = (
@@ -286,7 +288,11 @@ export const withCache = (
           ? await fetchWithJsonCache(cacheKey, fetchUncached, {
               isTooLargeToFetchUncached: isLargeGene,
             })
-          : await fetchWithRedisCache(cacheKey, fetchUncached, expiration)
+          : await fetchWithRedisCache(
+              cacheKey,
+              async () => ({ result: await fetchUncached(), servedFrom: 'uncachedFetch' }),
+              expiration
+            )
       outcome = servedFrom
       return result
     } finally {
