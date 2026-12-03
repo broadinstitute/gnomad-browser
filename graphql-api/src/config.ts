@@ -94,6 +94,16 @@ if (
   throw new Error('JSON_CACHE_PATH must name a folder in its bucket, e.g. gs://<bucket>/<folder>')
 }
 
+if (config.JSON_CACHE_ENABLE_ALL && config.JSON_CACHE_GENES) {
+  throw new Error('JSON_CACHE_ENABLE_ALL and JSON_CACHE_GENES cannot both be set')
+}
+
+if (config.JSON_CACHE_GENES && !config.JSON_CACHE_LARGE_GENES) {
+  throw new Error(
+    'JSON_CACHE_GENES requires JSON_CACHE_LARGE_GENES, so large genes stay out of Redis'
+  )
+}
+
 const requiredConfig = config.PARQUET_ONLY ? ['PARQUET_DATA_ROOT'] : ['ELASTICSEARCH_URL']
 
 for (const setting of requiredConfig) {
