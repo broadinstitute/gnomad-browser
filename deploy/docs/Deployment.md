@@ -80,7 +80,7 @@ Should be set when running the API server.
 `JSON_CACHE_PATH`
 
 - Description: Specifies the directory path where JSON files should be written.
-- Usage: If this path includes gs://, the system will utilize Google Cloud Storage (GCS) for storing the JSON files. Otherwise, it defaults to using local file storage.
+- Usage: Required when `JSON_CACHE_ENABLE_ALL` or `JSON_CACHE_LARGE_GENES` is set; the API refuses to start without it. If this path includes gs://, the system will utilize Google Cloud Storage (GCS) for storing the JSON files, and the path must name a folder in the bucket (`gs://bucket_name/folder`, not `gs://bucket_name`). Otherwise, it defaults to using local file storage.
 - Example Value: /path/to/cache or gs://bucket_name/path/to/cache
 
 `JSON_CACHE_ENABLE_ALL`
