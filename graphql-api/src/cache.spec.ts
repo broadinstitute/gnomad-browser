@@ -10,7 +10,11 @@ import { UserVisibleError } from './errors'
 import logger from './logger'
 import { JsonCache } from './queries/helpers/json-cache'
 
-jest.mock('./config', () => ({ REDIS_CACHE_PREFIX: 'test' }))
+jest.mock('./config', () => ({
+  REDIS_CACHE_PREFIX: 'test',
+  JSON_CACHE_READ_TIMEOUT: 1000,
+  JSON_CACHE_LARGE_GENE_READ_TIMEOUT: 1000,
+}))
 jest.mock('./logger', () => ({ info: jest.fn(), warn: jest.fn() }))
 
 const jsonCachePath = mkdtempSync(join(tmpdir(), 'json-cache-'))
@@ -152,6 +156,81 @@ describe('withCache with the JSON cache enabled for all genes', () => {
     await jsonCacheSet.mock.results[0].value
     await expect(fetchGeneWithCache()).resolves.toEqual({ gene_id: 'ENSG00000146648' })
     expect(fetchGene).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('withCache when a JSON cache read does not finish', () => {
+  const neverFinishes = () => new Promise<never>(() => {})
+
+  beforeEach(() => {
+    config.JSON_CACHE_READ_TIMEOUT = 20
+    config.JSON_CACHE_LARGE_GENE_READ_TIMEOUT = 40
+  })
+
+  afterEach(() => {
+    config.JSON_CACHE_READ_TIMEOUT = 1000
+    config.JSON_CACHE_LARGE_GENE_READ_TIMEOUT = 1000
+  })
+
+  test('fetches the result after JSON_CACHE_READ_TIMEOUT', async () => {
+    jest.spyOn(JsonCache.prototype, 'get').mockImplementation(neverFinishes)
+    const fetchGene = jest.fn(async () => ({ gene_id: 'ENSG00000141510' }))
+    const fetchGeneWithCache = withCache(fetchGene, () => 'gene:ENSG00000141510:GRCh38', {
+      jsonCacheEnableAll: true,
+    })
+
+    await expect(fetchGeneWithCache()).resolves.toEqual({ gene_id: 'ENSG00000141510' })
+    expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining('Timed out after 20 ms'))
+  })
+
+  test('rejects a large gene without fetching after JSON_CACHE_LARGE_GENE_READ_TIMEOUT', async () => {
+    jest.spyOn(JsonCache.prototype, 'get').mockImplementation(neverFinishes)
+    const fetchGene = jest.fn(async () => ({ gene_id: 'ENSG00000155657' }))
+    const fetchGeneWithCache = withCache(fetchGene, () => 'gene:ENSG00000155657:GRCh38', {
+      jsonCacheLargeGenes: true,
+    })
+
+    await expect(fetchGeneWithCache()).rejects.toBeInstanceOf(UserVisibleError)
+    expect(fetchGene).not.toHaveBeenCalled()
+    expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining('Timed out after 40 ms'))
+  })
+})
+
+describe('withCache JSON cache writes', () => {
+  const flushPromises = () =>
+    new Promise((resolve) => {
+      setImmediate(resolve)
+    })
+
+  test('skips a write while too many are pending, and writes again once one finishes', async () => {
+    const finishWrites: Array<() => void> = []
+    const jsonCacheSet = jest.spyOn(JsonCache.prototype, 'set').mockImplementation(
+      () =>
+        new Promise<void>((resolve) => {
+          finishWrites.push(resolve)
+        })
+    )
+    const fetchGene = jest.fn(async (geneId: string) => ({ gene_id: geneId }))
+    const fetchGeneWithCache = withCache(fetchGene, (geneId: string) => `gene:${geneId}:GRCh38`, {
+      jsonCacheEnableAll: true,
+    })
+
+    for (let i = 1; i <= 9; i += 1) {
+      // eslint-disable-next-line no-await-in-loop
+      await fetchGeneWithCache(`ENSG0000090000${i}`)
+    }
+    expect(jsonCacheSet).toHaveBeenCalledTimes(8)
+    expect(logger.warn).toHaveBeenCalledWith(
+      expect.stringContaining('Skipped writing JSON cache entry test:gene:ENSG00000900009:GRCh38')
+    )
+
+    finishWrites[0]()
+    await flushPromises()
+    await fetchGeneWithCache('ENSG00000900010')
+    expect(jsonCacheSet).toHaveBeenCalledTimes(9)
+
+    finishWrites.forEach((finishWrite) => finishWrite())
+    await flushPromises()
   })
 })
 

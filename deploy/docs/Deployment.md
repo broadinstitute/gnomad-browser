@@ -80,7 +80,7 @@ Should be set when running the API server.
 `JSON_CACHE_PATH`
 
 - Description: Specifies the directory path where JSON files should be written.
-- Usage: If this path includes gs://, the system will utilize Google Cloud Storage (GCS) for storing the JSON files. Otherwise, it defaults to using local file storage.
+- Usage: Required when `JSON_CACHE_ENABLE_ALL` or `JSON_CACHE_LARGE_GENES` is set; the API refuses to start without it. If this path includes gs://, the system will utilize Google Cloud Storage (GCS) for storing the JSON files, and the path must name a folder in the bucket (`gs://bucket_name/folder`, not `gs://bucket_name`). Otherwise, it defaults to using local file storage.
 - Example Value: /path/to/cache or gs://bucket_name/path/to/cache
 
 `JSON_CACHE_ENABLE_ALL`
@@ -100,6 +100,18 @@ Should be set when running the API server.
 - Description: Specifies whether to use compression for the stored JSON files.
 - Usage: Set to true to enable compression, which can save storage space but may increase CPU usage for compression and decompression processes.
 - Example Value: true or false
+
+`JSON_CACHE_READ_TIMEOUT`
+
+- Description: Seconds to wait for a JSON cache read (download, decompression and parsing) before treating it as failed and fetching the data from Elasticsearch instead.
+- Usage: Applies to every read that can fall back to Elasticsearch. Defaults to 10.
+- Example Value: 10
+
+`JSON_CACHE_LARGE_GENE_READ_TIMEOUT`
+
+- Description: Seconds to wait for a JSON cache read for a large gene before showing an error. Large genes never fall back to Elasticsearch, so this is longer than `JSON_CACHE_READ_TIMEOUT`.
+- Usage: Applies to the genes listed in `large-genes.ts` while `JSON_CACHE_LARGE_GENES` is set. Defaults to 30.
+- Example Value: 30
 
 ### Cache invalidation
 

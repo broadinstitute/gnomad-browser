@@ -32,7 +32,7 @@ const config: Record<string, any> = {
   REDIS_HOST: env.REDIS_HOST,
   REDIS_PORT: JSON.parse(env.REDIS_PORT || '6379'),
   REDIS_USE_SENTINEL: env.REDIS_USE_SENTINEL,
-  CACHE_REQUEST_TIMEOUT: JSON.parse(env.CACHE_REQUEST_TIMEOUT || '15') * 1000,
+  REDIS_CACHE_REQUEST_TIMEOUT: JSON.parse(env.REDIS_CACHE_REQUEST_TIMEOUT || '15') * 1000,
   // Web server
   PORT: JSON.parse(env.PORT || '8010'),
   TRUST_PROXY: parseProxyConfig(env.TRUST_PROXY || 'false'),
@@ -48,6 +48,9 @@ const config: Record<string, any> = {
   JSON_CACHE_ENABLE_ALL: env.JSON_CACHE_ENABLE_ALL === 'true' || false,
   JSON_CACHE_LARGE_GENES: env.JSON_CACHE_LARGE_GENES === 'true' || false,
   JSON_CACHE_COMPRESSION: env.JSON_CACHE_COMPRESSION === 'true' || false,
+  JSON_CACHE_READ_TIMEOUT: JSON.parse(env.JSON_CACHE_READ_TIMEOUT || '10') * 1000,
+  JSON_CACHE_LARGE_GENE_READ_TIMEOUT:
+    JSON.parse(env.JSON_CACHE_LARGE_GENE_READ_TIMEOUT || '30') * 1000,
   REDIS_CACHE_PREFIX: env.REDIS_CACHE_PREFIX || '',
 
   // GCP
@@ -69,6 +72,19 @@ if (
   (config.REDIS_HOST || config.JSON_CACHE_ENABLE_ALL || config.JSON_CACHE_LARGE_GENES)
 ) {
   throw new Error('Please disable Redis and JSON data caches in Parquet-only mode')
+}
+
+if ((config.JSON_CACHE_ENABLE_ALL || config.JSON_CACHE_LARGE_GENES) && !config.JSON_CACHE_PATH) {
+  throw new Error(
+    'JSON_CACHE_PATH is required when JSON_CACHE_ENABLE_ALL or JSON_CACHE_LARGE_GENES is set'
+  )
+}
+
+if (
+  config.JSON_CACHE_PATH?.startsWith('gs://') &&
+  ['', '/'].includes(new URL(config.JSON_CACHE_PATH).pathname)
+) {
+  throw new Error('JSON_CACHE_PATH must name a folder in its bucket, e.g. gs://<bucket>/<folder>')
 }
 
 const requiredConfig = config.PARQUET_ONLY ? ['PARQUET_DATA_ROOT'] : ['ELASTICSEARCH_URL']

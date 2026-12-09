@@ -72,15 +72,15 @@ if (config.REDIS_HOST) {
 
   fetchCacheValue = withTimeout(
     promisify(readCacheDb.get).bind(readCacheDb),
-    config.CACHE_REQUEST_TIMEOUT
+    config.REDIS_CACHE_REQUEST_TIMEOUT
   )
   setCacheValue = withTimeout(
     promisify(writeCacheDb.set).bind(writeCacheDb),
-    config.CACHE_REQUEST_TIMEOUT
+    config.REDIS_CACHE_REQUEST_TIMEOUT
   )
   setCacheExpiration = withTimeout(
     promisify(writeCacheDb.expire).bind(writeCacheDb),
-    config.CACHE_REQUEST_TIMEOUT
+    config.REDIS_CACHE_REQUEST_TIMEOUT
   )
 } else {
   logger.warn('No redis configured for caching')
@@ -92,16 +92,59 @@ export const closeCache = async () => {
   }
 }
 
+// The longest read wait, so the GCS library cancels only downloads no request is still waiting for.
+const JSON_CACHE_READ_REQUEST_TIMEOUT_MS = config.JSON_CACHE_LARGE_GENE_READ_TIMEOUT
+
+const JSON_CACHE_WRITE_REQUEST_TIMEOUT_MS = 60_000
+
+// Each pending write holds its whole serialised result in memory.
+const MAX_PENDING_JSON_CACHE_WRITES = 8
+
+let pendingJsonCacheWrites = 0
+
 let jsonCache: JsonCache<unknown> | undefined
 
 const getJsonCache = (): JsonCache<unknown> => {
   if (!jsonCache) {
-    jsonCache = new JsonCache(config.JSON_CACHE_PATH, config.JSON_CACHE_COMPRESSION)
+    jsonCache = new JsonCache(config.JSON_CACHE_PATH, config.JSON_CACHE_COMPRESSION, {
+      readRequestTimeoutMs: JSON_CACHE_READ_REQUEST_TIMEOUT_MS,
+      writeRequestTimeoutMs: JSON_CACHE_WRITE_REQUEST_TIMEOUT_MS,
+    })
   }
   return jsonCache
 }
 
+const writeJsonCacheInBackground = (
+  sharedJsonCache: JsonCache<unknown>,
+  cacheKey: string,
+  result: unknown
+) => {
+  if (pendingJsonCacheWrites >= MAX_PENDING_JSON_CACHE_WRITES) {
+    logger.warn(
+      `Skipped writing JSON cache entry ${cacheKey}: ${pendingJsonCacheWrites} writes in progress`
+    )
+    return
+  }
+  pendingJsonCacheWrites += 1
+  sharedJsonCache
+    .set(cacheKey, result)
+    .catch((error) => {
+      logger.warn(`Failed to write JSON cache entry ${cacheKey} (${error})`)
+    })
+    .finally(() => {
+      pendingJsonCacheWrites -= 1
+    })
+}
+
 const isCacheableResult = (result: unknown) => result !== null && result !== undefined
+
+const rejectAfterTimeout = <T>(promise: Promise<T>, timeoutMs: number): Promise<T> => {
+  let timer: NodeJS.Timeout | undefined
+  const timeout = new Promise<never>((_resolve, reject) => {
+    timer = setTimeout(() => reject(new Error(`Timed out after ${timeoutMs} ms`)), timeoutMs)
+  })
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer))
+}
 
 const logDataCacheLookup = ({
   cacheKey,
@@ -137,7 +180,13 @@ const fetchWithJsonCache = async (
 ): Promise<{ result: unknown; servedFrom: DataCacheLookupSource }> => {
   const sharedJsonCache = getJsonCache()
   try {
-    const cachedResult = await sharedJsonCache.get(cacheKey)
+    // The GCS client's budget covers only the download; this also bounds decompression and parsing.
+    const cachedResult = await rejectAfterTimeout(
+      sharedJsonCache.get(cacheKey),
+      isTooLargeToFetchUncached
+        ? config.JSON_CACHE_LARGE_GENE_READ_TIMEOUT
+        : config.JSON_CACHE_READ_TIMEOUT
+    )
     if (isCacheableResult(cachedResult)) {
       return { result: cachedResult, servedFrom: 'jsonCache' }
     }
@@ -153,9 +202,7 @@ const fetchWithJsonCache = async (
   const result = await fetchUncached()
 
   if (isCacheableResult(result)) {
-    sharedJsonCache.set(cacheKey, result).catch((error) => {
-      logger.warn(`Failed to write JSON cache entry ${cacheKey} (${error})`)
-    })
+    writeJsonCacheInBackground(sharedJsonCache, cacheKey, result)
   }
 
   return { result, servedFrom: 'uncachedFetch' }
