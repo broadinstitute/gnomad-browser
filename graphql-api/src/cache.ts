@@ -148,7 +148,9 @@ const fetchWithJsonCache = async (
     // The GCS client retries for up to 10 minutes by default, which would hold the request.
     const cachedResult = await rejectAfterTimeout(
       sharedJsonCache.get(cacheKey),
-      config.CACHE_REQUEST_TIMEOUT
+      isTooLargeToFetchUncached
+        ? config.JSON_CACHE_LARGE_GENE_READ_TIMEOUT
+        : config.JSON_CACHE_READ_TIMEOUT
     )
     if (isCacheableResult(cachedResult)) {
       return { result: cachedResult, servedFrom: 'jsonCache' }

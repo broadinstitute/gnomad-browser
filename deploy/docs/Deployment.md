@@ -101,6 +101,18 @@ Should be set when running the API server.
 - Usage: Set to true to enable compression, which can save storage space but may increase CPU usage for compression and decompression processes.
 - Example Value: true or false
 
+`JSON_CACHE_READ_TIMEOUT`
+
+- Description: Seconds to wait for a JSON cache read (download, decompression and parsing) before treating it as failed and fetching the data from Elasticsearch instead.
+- Usage: Applies to every read that can fall back to Elasticsearch. Defaults to 10.
+- Example Value: 10
+
+`JSON_CACHE_LARGE_GENE_READ_TIMEOUT`
+
+- Description: Seconds to wait for a JSON cache read for a large gene before showing an error. Large genes never fall back to Elasticsearch, so this is longer than `JSON_CACHE_READ_TIMEOUT`.
+- Usage: Applies to the genes listed in `large-genes.ts` while `JSON_CACHE_LARGE_GENES` is set. Defaults to 30.
+- Example Value: 30
+
 ### Cache invalidation
 
 When data changes, the JSON cache path must be manually invalidated. This can be done by updating the cache path to a new directory.

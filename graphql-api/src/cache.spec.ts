@@ -10,7 +10,11 @@ import { UserVisibleError } from './errors'
 import logger from './logger'
 import { JsonCache } from './queries/helpers/json-cache'
 
-jest.mock('./config', () => ({ REDIS_CACHE_PREFIX: 'test', CACHE_REQUEST_TIMEOUT: 1000 }))
+jest.mock('./config', () => ({
+  REDIS_CACHE_PREFIX: 'test',
+  JSON_CACHE_READ_TIMEOUT: 1000,
+  JSON_CACHE_LARGE_GENE_READ_TIMEOUT: 1000,
+}))
 jest.mock('./logger', () => ({ info: jest.fn(), warn: jest.fn() }))
 
 const jsonCachePath = mkdtempSync(join(tmpdir(), 'json-cache-'))
@@ -159,14 +163,16 @@ describe('withCache when a JSON cache read does not finish', () => {
   const neverFinishes = () => new Promise<never>(() => {})
 
   beforeEach(() => {
-    config.CACHE_REQUEST_TIMEOUT = 20
+    config.JSON_CACHE_READ_TIMEOUT = 20
+    config.JSON_CACHE_LARGE_GENE_READ_TIMEOUT = 40
   })
 
   afterEach(() => {
-    config.CACHE_REQUEST_TIMEOUT = 1000
+    config.JSON_CACHE_READ_TIMEOUT = 1000
+    config.JSON_CACHE_LARGE_GENE_READ_TIMEOUT = 1000
   })
 
-  test('fetches the result after the timeout', async () => {
+  test('fetches the result after JSON_CACHE_READ_TIMEOUT', async () => {
     jest.spyOn(JsonCache.prototype, 'get').mockImplementation(neverFinishes)
     const fetchGene = jest.fn(async () => ({ gene_id: 'ENSG00000141510' }))
     const fetchGeneWithCache = withCache(fetchGene, () => 'gene:ENSG00000141510:GRCh38', {
@@ -177,7 +183,7 @@ describe('withCache when a JSON cache read does not finish', () => {
     expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining('Timed out after 20 ms'))
   })
 
-  test('rejects without fetching for a large gene', async () => {
+  test('rejects a large gene without fetching after JSON_CACHE_LARGE_GENE_READ_TIMEOUT', async () => {
     jest.spyOn(JsonCache.prototype, 'get').mockImplementation(neverFinishes)
     const fetchGene = jest.fn(async () => ({ gene_id: 'ENSG00000155657' }))
     const fetchGeneWithCache = withCache(fetchGene, () => 'gene:ENSG00000155657:GRCh38', {
@@ -186,6 +192,7 @@ describe('withCache when a JSON cache read does not finish', () => {
 
     await expect(fetchGeneWithCache()).rejects.toBeInstanceOf(UserVisibleError)
     expect(fetchGene).not.toHaveBeenCalled()
+    expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining('Timed out after 40 ms'))
   })
 })
 
