@@ -23,6 +23,15 @@ describe('config', () => {
     }
   )
 
+  test.each(['gs://json-cache-bucket', 'gs://json-cache-bucket/'])(
+    'rejects JSON_CACHE_PATH %s, which has no folder',
+    async (jsonCachePath) => {
+      await expect(
+        loadConfigWithEnv({ JSON_CACHE_LARGE_GENES: 'true', JSON_CACHE_PATH: jsonCachePath })
+      ).rejects.toThrow('JSON_CACHE_PATH must name a folder in its bucket')
+    }
+  )
+
   test('accepts a JSON cache flag with JSON_CACHE_PATH', async () => {
     await expect(
       loadConfigWithEnv({ JSON_CACHE_LARGE_GENES: 'true', JSON_CACHE_PATH: 'gs://bucket/cache' })
