@@ -42,6 +42,12 @@ describe('config', () => {
     ).rejects.toThrow('JSON_CACHE_ENABLE_ALL and JSON_CACHE_GENES cannot both be set')
   })
 
+  test('rejects JSON_CACHE_GENES without JSON_CACHE_LARGE_GENES', async () => {
+    await expect(
+      loadConfigWithEnv({ JSON_CACHE_GENES: 'true', JSON_CACHE_PATH: 'gs://bucket/cache' })
+    ).rejects.toThrow('JSON_CACHE_GENES requires JSON_CACHE_LARGE_GENES')
+  })
+
   test('accepts JSON_CACHE_LARGE_GENES together with JSON_CACHE_GENES', async () => {
     await expect(
       loadConfigWithEnv({
