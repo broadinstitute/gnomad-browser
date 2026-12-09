@@ -67,6 +67,27 @@ describe('withCache with the JSON cache disabled', () => {
 })
 
 describe('withCache with Redis', () => {
+  test('leaves no timer running after a Redis lookup', async () => {
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] })
+    try {
+      const fetchGene = jest.fn(async () => ({ gene_id: 'ENSG00000136997' }))
+      const fetchGeneWithCache = withCache(fetchGene, () => 'gene:ENSG00000136997:GRCh38', {
+        jsonCacheEnableAll: false,
+        jsonCacheLargeGenes: false,
+      })
+
+      await fetchGeneWithCache()
+      await fetchGeneWithCache()
+      await new Promise((resolve) => {
+        setImmediate(resolve)
+      })
+
+      expect(jest.getTimerCount()).toBe(0)
+    } finally {
+      jest.useRealTimers()
+    }
+  })
+
   test('serves a fetched result from Redis on later calls', async () => {
     const fetchGene = jest.fn(async () => ({ gene_id: 'ENSG00000157764' }))
     const fetchGeneWithCache = withCache(fetchGene, () => 'gene:ENSG00000157764:GRCh38', {

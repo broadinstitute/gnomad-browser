@@ -72,15 +72,17 @@ if (config.REDIS_HOST) {
   }
 
   const withTimeout = (fn: any, timeout: any) => {
-    return (...args: any[]) =>
-      Promise.race([
+    return (...args: any[]) => {
+      let timer: NodeJS.Timeout | undefined
+      return Promise.race([
         Promise.resolve(fn(...args)),
         new Promise((_resolve, reject) => {
-          setTimeout(() => {
+          timer = setTimeout(() => {
             reject(new Error('Timed out'))
           }, timeout)
         }),
-      ])
+      ]).finally(() => clearTimeout(timer))
+    }
   }
 
   const fetchCacheValue = withTimeout(
