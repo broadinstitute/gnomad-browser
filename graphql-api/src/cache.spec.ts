@@ -196,6 +196,44 @@ describe('withCache when a JSON cache read does not finish', () => {
   })
 })
 
+describe('withCache JSON cache writes', () => {
+  const flushPromises = () =>
+    new Promise((resolve) => {
+      setImmediate(resolve)
+    })
+
+  test('skips a write while too many are pending, and writes again once one finishes', async () => {
+    const finishWrites: Array<() => void> = []
+    const jsonCacheSet = jest.spyOn(JsonCache.prototype, 'set').mockImplementation(
+      () =>
+        new Promise<void>((resolve) => {
+          finishWrites.push(resolve)
+        })
+    )
+    const fetchGene = jest.fn(async (geneId: string) => ({ gene_id: geneId }))
+    const fetchGeneWithCache = withCache(fetchGene, (geneId: string) => `gene:${geneId}:GRCh38`, {
+      jsonCacheEnableAll: true,
+    })
+
+    for (let i = 1; i <= 9; i += 1) {
+      // eslint-disable-next-line no-await-in-loop
+      await fetchGeneWithCache(`ENSG0000090000${i}`)
+    }
+    expect(jsonCacheSet).toHaveBeenCalledTimes(8)
+    expect(logger.warn).toHaveBeenCalledWith(
+      expect.stringContaining('Skipped writing JSON cache entry test:gene:ENSG00000900009:GRCh38')
+    )
+
+    finishWrites[0]()
+    await flushPromises()
+    await fetchGeneWithCache('ENSG00000900010')
+    expect(jsonCacheSet).toHaveBeenCalledTimes(9)
+
+    finishWrites.forEach((finishWrite) => finishWrite())
+    await flushPromises()
+  })
+})
+
 describe('withCache data cache lookup log', () => {
   const loggedDataCacheLookups = () =>
     jest
