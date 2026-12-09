@@ -32,7 +32,7 @@ const config: Record<string, any> = {
   REDIS_HOST: env.REDIS_HOST,
   REDIS_PORT: JSON.parse(env.REDIS_PORT || '6379'),
   REDIS_USE_SENTINEL: env.REDIS_USE_SENTINEL,
-  CACHE_REQUEST_TIMEOUT: JSON.parse(env.CACHE_REQUEST_TIMEOUT || '15') * 1000,
+  REDIS_CACHE_REQUEST_TIMEOUT: JSON.parse(env.REDIS_CACHE_REQUEST_TIMEOUT || '15') * 1000,
   // Web server
   PORT: JSON.parse(env.PORT || '8010'),
   TRUST_PROXY: parseProxyConfig(env.TRUST_PROXY || 'false'),

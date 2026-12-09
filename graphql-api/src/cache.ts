@@ -72,15 +72,15 @@ if (config.REDIS_HOST) {
 
   fetchCacheValue = withTimeout(
     promisify(readCacheDb.get).bind(readCacheDb),
-    config.CACHE_REQUEST_TIMEOUT
+    config.REDIS_CACHE_REQUEST_TIMEOUT
   )
   setCacheValue = withTimeout(
     promisify(writeCacheDb.set).bind(writeCacheDb),
-    config.CACHE_REQUEST_TIMEOUT
+    config.REDIS_CACHE_REQUEST_TIMEOUT
   )
   setCacheExpiration = withTimeout(
     promisify(writeCacheDb.expire).bind(writeCacheDb),
-    config.CACHE_REQUEST_TIMEOUT
+    config.REDIS_CACHE_REQUEST_TIMEOUT
   )
 } else {
   logger.warn('No redis configured for caching')
