@@ -5,13 +5,18 @@ import { gzipSync } from 'zlib'
 
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals'
 
+import { Storage } from '@google-cloud/storage'
+
 import logger from '../../logger'
 import { JsonCache } from './json-cache'
 
 jest.mock('../../logger', () => ({ info: jest.fn(), warn: jest.fn() }))
 const mockGcsDownload = jest.fn<() => Promise<[Buffer]>>()
+const mockGcsSave = jest.fn<(data: Buffer | string, options: object) => Promise<void>>()
 jest.mock('@google-cloud/storage', () => ({
-  Storage: jest.fn(() => ({ bucket: () => ({ file: () => ({ download: mockGcsDownload }) }) })),
+  Storage: jest.fn(() => ({
+    bucket: () => ({ file: () => ({ download: mockGcsDownload, save: mockGcsSave }) }),
+  })),
 }))
 
 const createTemporaryDirectory = () => mkdtempSync(join(tmpdir(), 'json-cache-'))
@@ -114,6 +119,35 @@ describe('JsonCache on GCS', () => {
     const jsonCache = new JsonCache('gs://json-cache-bucket/cache')
 
     await expect(jsonCache.get('gene:ENSG00000154358')).resolves.toBeUndefined()
+  })
+
+  test('gives reads and writes their own GCS clients, each limited to its budget', () => {
+    // eslint-disable-next-line no-new
+    new JsonCache('gs://json-cache-bucket/cache', true, {
+      readRequestTimeoutMs: 30000,
+      writeRequestTimeoutMs: 60000,
+    })
+
+    expect(Storage).toHaveBeenCalledWith({
+      timeout: 30000,
+      retryOptions: { maxRetries: 1, totalTimeout: 30 },
+    })
+    expect(Storage).toHaveBeenCalledWith({ timeout: 60000, retryOptions: { maxRetries: 1 } })
+  })
+
+  test('writes an object in a single request with the write timeout', async () => {
+    mockGcsSave.mockResolvedValueOnce()
+    const jsonCache = new JsonCache('gs://json-cache-bucket/cache', true, {
+      readRequestTimeoutMs: 30000,
+      writeRequestTimeoutMs: 60000,
+    })
+
+    await jsonCache.set('gene:ENSG00000012048', { gene_id: 'ENSG00000012048' })
+
+    expect(mockGcsSave).toHaveBeenCalledWith(expect.any(Buffer), {
+      resumable: false,
+      timeout: 60000,
+    })
   })
 
   test('rejects on any other storage error', async () => {

@@ -74,16 +74,20 @@ export async function writeJsonToFileGcs(
   obj: any,
   bucket: Bucket,
   path: string,
-  useCompression = false
+  useCompression = false,
+  timeoutMs: number | undefined = undefined
 ): Promise<void> {
   const file = bucket.file(path)
   const data = JSON.stringify(obj)
+  // The default resumable upload sets no request timeout; a single-request upload honours one.
+  const saveOptions =
+    timeoutMs === undefined ? { resumable: false } : { resumable: false, timeout: timeoutMs }
 
   if (useCompression) {
     const compressedData = await gzipAsync(data)
-    await file.save(compressedData)
+    await file.save(compressedData, saveOptions)
   } else {
-    await file.save(data)
+    await file.save(data, saveOptions)
   }
 }
 
@@ -135,13 +139,22 @@ function extractGcsPath(gcsUrl: string): string | null {
   return null
 }
 
+export type JsonCacheGcsRequestBudget = {
+  readRequestTimeoutMs: number
+  writeRequestTimeoutMs: number
+}
+
 export class JsonCache<T> {
   // If gs:// in the path, will use GCS. If not, use local directory.
   private json_cache_path: string
 
   private bucketName: string | null
 
-  private bucket?: Bucket
+  private readBucket?: Bucket
+
+  private writeBucket?: Bucket
+
+  private writeRequestTimeoutMs?: number
 
   private useCompression = false
 
@@ -151,7 +164,11 @@ export class JsonCache<T> {
     return join(this.json_cache_path, fileName)
   }
 
-  constructor(json_cache_path: string, compression = false) {
+  constructor(
+    json_cache_path: string,
+    compression = false,
+    gcsRequestBudget: JsonCacheGcsRequestBudget | undefined = undefined
+  ) {
     this.json_cache_path = json_cache_path
 
     this.bucketName = extractBucketName(json_cache_path)
@@ -159,9 +176,6 @@ export class JsonCache<T> {
     this.useCompression = compression
 
     if (this.bucketName) {
-      const storage = new Storage()
-      const bucket = storage.bucket(this.bucketName)
-
       const gcsPath = extractGcsPath(json_cache_path)
 
       if (!gcsPath) {
@@ -170,9 +184,26 @@ export class JsonCache<T> {
         this.json_cache_path = gcsPath
       }
 
-      if (bucket) {
-        this.bucket = bucket
-      }
+      // The GCS library applies a timeout and retries to every request of a client, so reads and
+      // writes each get their own client.
+      const readStorage = gcsRequestBudget
+        ? new Storage({
+            timeout: gcsRequestBudget.readRequestTimeoutMs,
+            retryOptions: {
+              maxRetries: 1,
+              totalTimeout: Math.ceil(gcsRequestBudget.readRequestTimeoutMs / 1000),
+            },
+          })
+        : new Storage()
+      const writeStorage = gcsRequestBudget
+        ? new Storage({
+            timeout: gcsRequestBudget.writeRequestTimeoutMs,
+            retryOptions: { maxRetries: 1 },
+          })
+        : new Storage()
+      this.readBucket = readStorage.bucket(this.bucketName)
+      this.writeBucket = writeStorage.bucket(this.bucketName)
+      this.writeRequestTimeoutMs = gcsRequestBudget?.writeRequestTimeoutMs
     }
   }
 
@@ -180,8 +211,14 @@ export class JsonCache<T> {
     logger.info(`Cache insert ${key}`)
     const filePath = this.filePathFromCacheKey(key)
 
-    if (this.bucket) {
-      await writeJsonToFileGcs(value, this.bucket, filePath, this.useCompression)
+    if (this.writeBucket) {
+      await writeJsonToFileGcs(
+        value,
+        this.writeBucket,
+        filePath,
+        this.useCompression,
+        this.writeRequestTimeoutMs
+      )
     } else {
       await writeJsonToFile(value, filePath, this.useCompression)
     }
@@ -189,8 +226,8 @@ export class JsonCache<T> {
 
   async get(key: string): Promise<T | undefined> {
     const filePath = this.filePathFromCacheKey(key)
-    return this.bucket
-      ? readJsonFromFileGcs<T>(filePath, this.bucket, this.useCompression)
+    return this.readBucket
+      ? readJsonFromFileGcs<T>(filePath, this.readBucket, this.useCompression)
       : readJsonFromFile<T>(filePath, this.useCompression)
   }
 }
