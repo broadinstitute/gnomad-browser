@@ -69,11 +69,11 @@ def test_annotate_parquet_variant_location():
 
 
 def test_chunk_by_contig_splits_by_contig():
-    ds = make_variants(("chr1", 1), ("chr1", 2), ("chr22", 1))
+    ds = make_variants(("chr1", 1), ("chr1", 2), ("chr22", 1), ("chrM", 1))
 
     chunks = chunk_by_contig(ds)
 
-    assert [(label, chunk.count()) for label, chunk in chunks] == [("chr1", 2), ("chr22", 1)]
+    assert [(label, chunk.count()) for label, chunk in chunks] == [("1", 2), ("22", 1), ("M", 1)]
 
 
 def test_export_checks_config_before_deleting_old_output(tmp_path):
