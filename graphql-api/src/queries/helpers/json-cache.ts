@@ -184,11 +184,8 @@ export class JsonCache<T> {
 
   async get(key: string): Promise<T | undefined> {
     const filePath = this.filePathFromCacheKey(key)
-    const value = this.bucket
-      ? await readJsonFromFileGcs<T>(filePath, this.bucket, this.useCompression)
-      : await readJsonFromFile<T>(filePath, this.useCompression)
-
-    logger.info(`Cache ${value === undefined ? 'miss' : 'hit'} ${key}`)
-    return value
+    return this.bucket
+      ? readJsonFromFileGcs<T>(filePath, this.bucket, this.useCompression)
+      : readJsonFromFile<T>(filePath, this.useCompression)
   }
 }

@@ -154,3 +154,94 @@ describe('withCache with the JSON cache enabled for all genes', () => {
     expect(fetchGene).toHaveBeenCalledTimes(1)
   })
 })
+
+describe('withCache data cache lookup log', () => {
+  const loggedDataCacheLookups = () =>
+    jest
+      .mocked(logger.info)
+      .mock.calls.map(([entry]) => entry)
+      .filter((entry) => entry?.event === 'dataCacheLookup')
+
+  test('records a large gene fetched uncached, then served from the JSON cache', async () => {
+    const jsonCacheSet = jest.spyOn(JsonCache.prototype, 'set')
+    const fetchGene = jest.fn(async () => ({ gene_id: 'ENSG00000154358' }))
+    const fetchGeneWithCache = withCache(fetchGene, () => 'gene:ENSG00000154358:GRCh38', {
+      jsonCacheLargeGenes: true,
+    })
+
+    await fetchGeneWithCache()
+    await jsonCacheSet.mock.results[0].value
+    await fetchGeneWithCache()
+
+    expect(loggedDataCacheLookups()).toEqual([
+      expect.objectContaining({
+        cacheKey: 'test:gene:ENSG00000154358:GRCh38',
+        servedFrom: 'uncachedFetch',
+        isLargeGene: true,
+        durationMs: expect.any(Number),
+      }),
+      expect.objectContaining({
+        cacheKey: 'test:gene:ENSG00000154358:GRCh38',
+        servedFrom: 'jsonCache',
+        isLargeGene: true,
+        durationMs: expect.any(Number),
+      }),
+    ])
+  })
+
+  test('times the cache read and the uncached fetch separately', async () => {
+    const fetchGene = jest.fn(async () => {
+      await new Promise((resolve) => {
+        setTimeout(resolve, 60)
+      })
+      return { gene_id: 'ENSG00000141736' }
+    })
+    const fetchGeneWithCache = withCache(fetchGene, () => 'gene:ENSG00000141736:GRCh38', {
+      jsonCacheEnableAll: true,
+    })
+
+    await fetchGeneWithCache()
+
+    const [{ durationMs, cacheReadMs, uncachedFetchMs }] = loggedDataCacheLookups()
+    expect(uncachedFetchMs).toBeGreaterThanOrEqual(50)
+    expect(cacheReadMs).toBeLessThan(50)
+    expect(cacheReadMs + uncachedFetchMs).toBeLessThanOrEqual(durationMs)
+  })
+
+  test('records a lookup that fails, and still rejects with its error', async () => {
+    const fetchGene = jest.fn(async () => {
+      throw new Error('Elasticsearch unavailable')
+    })
+    const fetchGeneWithCache = withCache(fetchGene, () => 'gene:ENSG00000105976:GRCh38', {
+      jsonCacheEnableAll: false,
+      jsonCacheLargeGenes: false,
+    })
+
+    await expect(fetchGeneWithCache()).rejects.toThrow('Elasticsearch unavailable')
+
+    expect(loggedDataCacheLookups()).toEqual([
+      expect.objectContaining({
+        cacheKey: 'test:gene:ENSG00000105976:GRCh38',
+        servedFrom: 'failed',
+      }),
+    ])
+  })
+
+  test('records an uncached fetch when the JSON cache is disabled', async () => {
+    const fetchGene = jest.fn(async () => ({ gene_id: 'ENSG00000171862' }))
+    const fetchGeneWithCache = withCache(fetchGene, () => 'gene:ENSG00000171862:GRCh38', {
+      jsonCacheEnableAll: false,
+      jsonCacheLargeGenes: false,
+    })
+
+    await fetchGeneWithCache()
+
+    expect(loggedDataCacheLookups()).toEqual([
+      expect.objectContaining({
+        cacheKey: 'test:gene:ENSG00000171862:GRCh38',
+        servedFrom: 'uncachedFetch',
+        isLargeGene: false,
+      }),
+    ])
+  })
+})
