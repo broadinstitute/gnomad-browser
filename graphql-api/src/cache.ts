@@ -129,6 +129,36 @@ const fetchWithJsonCache = async (
   return result
 }
 
+const fetchWithRedisCache = async (
+  cacheKey: string,
+  fetchUncached: () => Promise<unknown>,
+  expiration: number
+) => {
+  let cachedResult = null
+  try {
+    // @ts-expect-error TS(2554) FIXME: Expected 0 arguments, but got 1.
+    cachedResult = await fetchCacheValue([cacheKey])
+  } catch (error) {
+    logger.warn(`Failed to fetch cached value (${error})`)
+  }
+  if (cachedResult) {
+    // @ts-expect-error TS(2554) FIXME: Expected 0 arguments, but got 1.
+    setCacheExpiration([cacheKey, expiration]).catch(() => {})
+    return JSON.parse(cachedResult)
+  }
+
+  const result = await fetchUncached()
+
+  if (expiration) {
+    // @ts-expect-error TS(2554) FIXME: Expected 0 arguments, but got 1.
+    setCacheValue([cacheKey, JSON.stringify(result), 'EX', expiration]).catch((error) => {
+      logger.warn(`Failed to cache value (${error})`)
+    })
+  }
+
+  return result
+}
+
 export const withCache = (
   fn: AsyncCacheFunction,
   keyFn: keyFunction,
@@ -153,28 +183,6 @@ export const withCache = (
       })
     }
 
-    let cachedResult = null
-    try {
-      // @ts-expect-error TS(2554) FIXME: Expected 0 arguments, but got 1.
-      cachedResult = await fetchCacheValue([cacheKey])
-    } catch (error) {
-      logger.warn(`Failed to fetch cached value (${error})`)
-    }
-    if (cachedResult) {
-      // @ts-expect-error TS(2554) FIXME: Expected 0 arguments, but got 1.
-      setCacheExpiration([cacheKey, expiration]).catch(() => {})
-      return JSON.parse(cachedResult)
-    }
-
-    const result = await fn(...args)
-
-    if (expiration) {
-      // @ts-expect-error TS(2554) FIXME: Expected 0 arguments, but got 1.
-      setCacheValue([cacheKey, JSON.stringify(result), 'EX', expiration]).catch((error) => {
-        logger.warn(`Failed to cache value (${error})`)
-      })
-    }
-
-    return result
+    return fetchWithRedisCache(cacheKey, () => fn(...args), expiration)
   }
 }
