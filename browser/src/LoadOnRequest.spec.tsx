@@ -2,7 +2,7 @@ import React from 'react'
 import { beforeEach, describe, expect, test } from '@jest/globals'
 import { render, screen, fireEvent } from '@testing-library/react'
 
-import LoadOnRequest, { LoadOnRequestConfig } from './LoadOnRequest'
+import LoadOnRequest, { LoadOnRequestConfig, LoadOnRequestPlacement } from './LoadOnRequest'
 
 const config: LoadOnRequestConfig = {
   helpTopic: 'example-topic',
@@ -15,9 +15,9 @@ const config: LoadOnRequestConfig = {
   alwaysLoadStorageKey: 'alwaysLoadExample',
 }
 
-const renderExample = () =>
+const renderExample = (placement?: LoadOnRequestPlacement) =>
   render(
-    <LoadOnRequest config={config}>
+    <LoadOnRequest config={config} placement={placement}>
       <div>Expensive section</div>
     </LoadOnRequest>
   )
@@ -50,5 +50,24 @@ describe('LoadOnRequest', () => {
 
     expect(screen.getByText('Expensive section')).not.toBeNull()
     expect(localStorage.getItem('alwaysLoadExample')).toBe('true')
+  })
+
+  test('keeps the "load once" button visible after loading when placed above the section', () => {
+    renderExample()
+
+    fireEvent.click(screen.getByText('Load example'))
+
+    expect(screen.getByText('Expensive section')).not.toBeNull()
+    expect(screen.getByText('Load example')).not.toBeNull()
+  })
+
+  test('replaces the controls with children after loading when placed in place of the section', () => {
+    renderExample('inPlaceOfSection')
+
+    fireEvent.click(screen.getByText('Load example'))
+
+    expect(screen.getByText('Expensive section')).not.toBeNull()
+    expect(screen.queryByText('Load example')).toBeNull()
+    expect(screen.queryByText('Always load example')).toBeNull()
   })
 })

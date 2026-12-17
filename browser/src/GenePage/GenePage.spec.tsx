@@ -310,3 +310,37 @@ describe('gene page for a mitochondrial gene', () => {
     expect(tree).toMatchSnapshot()
   })
 })
+
+describe('gene page during holiday mode', () => {
+  test('queries coverage and variants only after their "load once" buttons are clicked', async () => {
+    jest.setSystemTime(new Date('2026-12-25T12:00:00Z'))
+    const gene = geneFactory.build()
+    setMockApiResponses({
+      VariantsInGene: () => ({
+        gene,
+        meta: { clinvar_release_date: '2022-10-31' },
+      }),
+      GeneCoverage: () => ({
+        gene: {
+          coverage: {},
+        },
+      }),
+    })
+    const queriedOperationNames = () => mockApiCalls().map(({ operationName }) => operationName)
+
+    render(
+      <MemoryRouter>
+        <GenePage datasetId="gnomad_r4" gene={gene} geneId={gene.gene_id} />
+      </MemoryRouter>
+    )
+    expect(queriedOperationNames()).not.toContain('GeneCoverage')
+    expect(queriedOperationNames()).not.toContain('VariantsInGene')
+
+    await userEvent.click(screen.getByText('Load coverage once'))
+    expect(queriedOperationNames()).toContain('GeneCoverage')
+    expect(queriedOperationNames()).not.toContain('VariantsInGene')
+
+    await userEvent.click(screen.getByText('Load variants once'))
+    expect(queriedOperationNames()).toContain('VariantsInGene')
+  })
+})

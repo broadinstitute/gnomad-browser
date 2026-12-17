@@ -110,25 +110,30 @@ exports[`RegionPage with "exac" dataset has no unexpected changes for a mitochon
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="exac"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "exac",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-exac"
+      section="coverage"
     >
-      <MitochondrialRegionCoverageTrack
+      <withRouter(SectionErrorBoundary)
         datasetId="exac"
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "exac",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <MitochondrialRegionCoverageTrack
+          datasetId="exac"
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="exac"
       entityDescription="region M:345-456"
@@ -157,45 +162,50 @@ exports[`RegionPage with "exac" dataset has no unexpected changes for a mitochon
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="exac"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "exac",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-exac"
+      section="variants"
     >
-      <MitochondrialVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="exac"
-        region={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "exac",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <MitochondrialVariantsInRegion
+          datasetId="exac"
+          region={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -310,28 +320,33 @@ exports[`RegionPage with "exac" dataset has no unexpected changes for a non-mito
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="exac"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "exac",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-exac"
+      section="coverage"
     >
-      <RegionCoverageTrack
-        chrom="12"
+      <withRouter(SectionErrorBoundary)
         datasetId="exac"
-        includeExomeCoverage={true}
-        includeGenomeCoverage={true}
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "exac",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <RegionCoverageTrack
+          chrom="12"
+          datasetId="exac"
+          includeExomeCoverage={true}
+          includeGenomeCoverage={true}
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="exac"
       entityDescription="region 12:345-456"
@@ -360,34 +375,39 @@ exports[`RegionPage with "exac" dataset has no unexpected changes for a non-mito
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="exac"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "exac",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-exac"
+      section="variants"
     >
-      <ConnectedVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="exac"
-        region={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "exac",
+          ]
         }
-      />
-    </withRouter(SectionErrorBoundary)>
+        sectionName="Variants"
+      >
+        <ConnectedVariantsInRegion
+          datasetId="exac"
+          region={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -502,25 +522,30 @@ exports[`RegionPage with "gnomad_cnv_r4" dataset has no unexpected changes for a
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_cnv_r4"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_cnv_r4",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_cnv_r4"
+      section="coverage"
     >
-      <MitochondrialRegionCoverageTrack
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_cnv_r4"
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_cnv_r4",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <MitochondrialRegionCoverageTrack
+          datasetId="gnomad_cnv_r4"
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_cnv_r4"
       entityDescription="region M:345-456"
@@ -549,45 +574,50 @@ exports[`RegionPage with "gnomad_cnv_r4" dataset has no unexpected changes for a
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_cnv_r4"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_cnv_r4",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_cnv_r4"
+      section="variants"
     >
-      <CopyNumberVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_cnv_r4"
-        region={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_cnv_r4",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <CopyNumberVariantsInRegion
+          datasetId="gnomad_cnv_r4"
+          region={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -702,28 +732,33 @@ exports[`RegionPage with "gnomad_cnv_r4" dataset has no unexpected changes for a
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_cnv_r4"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_cnv_r4",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_cnv_r4"
+      section="coverage"
     >
-      <RegionCoverageTrack
-        chrom="12"
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_cnv_r4"
-        includeExomeCoverage={true}
-        includeGenomeCoverage={false}
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_cnv_r4",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <RegionCoverageTrack
+          chrom="12"
+          datasetId="gnomad_cnv_r4"
+          includeExomeCoverage={true}
+          includeGenomeCoverage={false}
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_cnv_r4"
       entityDescription="region 12:345-456"
@@ -752,45 +787,50 @@ exports[`RegionPage with "gnomad_cnv_r4" dataset has no unexpected changes for a
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_cnv_r4"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_cnv_r4",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_cnv_r4"
+      section="variants"
     >
-      <CopyNumberVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_cnv_r4"
-        region={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_cnv_r4",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <CopyNumberVariantsInRegion
+          datasetId="gnomad_cnv_r4"
+          region={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -905,25 +945,30 @@ exports[`RegionPage with "gnomad_r2_1" dataset has no unexpected changes for a m
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r2_1",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r2_1"
+      section="coverage"
     >
-      <MitochondrialRegionCoverageTrack
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1"
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r2_1",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <MitochondrialRegionCoverageTrack
+          datasetId="gnomad_r2_1"
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r2_1"
       entityDescription="region M:345-456"
@@ -952,45 +997,50 @@ exports[`RegionPage with "gnomad_r2_1" dataset has no unexpected changes for a m
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r2_1",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r2_1"
+      section="variants"
     >
-      <MitochondrialVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1"
-        region={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r2_1",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <MitochondrialVariantsInRegion
+          datasetId="gnomad_r2_1"
+          region={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -1105,28 +1155,33 @@ exports[`RegionPage with "gnomad_r2_1" dataset has no unexpected changes for a n
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r2_1",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r2_1"
+      section="coverage"
     >
-      <RegionCoverageTrack
-        chrom="12"
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1"
-        includeExomeCoverage={true}
-        includeGenomeCoverage={true}
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r2_1",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <RegionCoverageTrack
+          chrom="12"
+          datasetId="gnomad_r2_1"
+          includeExomeCoverage={true}
+          includeGenomeCoverage={true}
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r2_1"
       entityDescription="region 12:345-456"
@@ -1155,34 +1210,39 @@ exports[`RegionPage with "gnomad_r2_1" dataset has no unexpected changes for a n
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r2_1",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r2_1"
+      section="variants"
     >
-      <ConnectedVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1"
-        region={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r2_1",
+          ]
         }
-      />
-    </withRouter(SectionErrorBoundary)>
+        sectionName="Variants"
+      >
+        <ConnectedVariantsInRegion
+          datasetId="gnomad_r2_1"
+          region={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -1297,25 +1357,30 @@ exports[`RegionPage with "gnomad_r2_1_controls" dataset has no unexpected change
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1_controls"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r2_1_controls",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r2_1_controls"
+      section="coverage"
     >
-      <MitochondrialRegionCoverageTrack
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1_controls"
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r2_1_controls",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <MitochondrialRegionCoverageTrack
+          datasetId="gnomad_r2_1_controls"
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r2_1_controls"
       entityDescription="region M:345-456"
@@ -1344,45 +1409,50 @@ exports[`RegionPage with "gnomad_r2_1_controls" dataset has no unexpected change
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1_controls"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r2_1_controls",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r2_1_controls"
+      section="variants"
     >
-      <MitochondrialVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1_controls"
-        region={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r2_1_controls",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <MitochondrialVariantsInRegion
+          datasetId="gnomad_r2_1_controls"
+          region={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -1497,28 +1567,33 @@ exports[`RegionPage with "gnomad_r2_1_controls" dataset has no unexpected change
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1_controls"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r2_1_controls",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r2_1_controls"
+      section="coverage"
     >
-      <RegionCoverageTrack
-        chrom="12"
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1_controls"
-        includeExomeCoverage={true}
-        includeGenomeCoverage={true}
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r2_1_controls",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <RegionCoverageTrack
+          chrom="12"
+          datasetId="gnomad_r2_1_controls"
+          includeExomeCoverage={true}
+          includeGenomeCoverage={true}
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r2_1_controls"
       entityDescription="region 12:345-456"
@@ -1547,34 +1622,39 @@ exports[`RegionPage with "gnomad_r2_1_controls" dataset has no unexpected change
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1_controls"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r2_1_controls",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r2_1_controls"
+      section="variants"
     >
-      <ConnectedVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1_controls"
-        region={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r2_1_controls",
+          ]
         }
-      />
-    </withRouter(SectionErrorBoundary)>
+        sectionName="Variants"
+      >
+        <ConnectedVariantsInRegion
+          datasetId="gnomad_r2_1_controls"
+          region={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -1689,25 +1769,30 @@ exports[`RegionPage with "gnomad_r2_1_non_cancer" dataset has no unexpected chan
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1_non_cancer"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r2_1_non_cancer",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r2_1_non_cancer"
+      section="coverage"
     >
-      <MitochondrialRegionCoverageTrack
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1_non_cancer"
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r2_1_non_cancer",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <MitochondrialRegionCoverageTrack
+          datasetId="gnomad_r2_1_non_cancer"
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r2_1_non_cancer"
       entityDescription="region M:345-456"
@@ -1736,45 +1821,50 @@ exports[`RegionPage with "gnomad_r2_1_non_cancer" dataset has no unexpected chan
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1_non_cancer"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r2_1_non_cancer",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r2_1_non_cancer"
+      section="variants"
     >
-      <MitochondrialVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1_non_cancer"
-        region={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r2_1_non_cancer",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <MitochondrialVariantsInRegion
+          datasetId="gnomad_r2_1_non_cancer"
+          region={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -1889,28 +1979,33 @@ exports[`RegionPage with "gnomad_r2_1_non_cancer" dataset has no unexpected chan
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1_non_cancer"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r2_1_non_cancer",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r2_1_non_cancer"
+      section="coverage"
     >
-      <RegionCoverageTrack
-        chrom="12"
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1_non_cancer"
-        includeExomeCoverage={true}
-        includeGenomeCoverage={true}
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r2_1_non_cancer",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <RegionCoverageTrack
+          chrom="12"
+          datasetId="gnomad_r2_1_non_cancer"
+          includeExomeCoverage={true}
+          includeGenomeCoverage={true}
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r2_1_non_cancer"
       entityDescription="region 12:345-456"
@@ -1939,34 +2034,39 @@ exports[`RegionPage with "gnomad_r2_1_non_cancer" dataset has no unexpected chan
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1_non_cancer"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r2_1_non_cancer",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r2_1_non_cancer"
+      section="variants"
     >
-      <ConnectedVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1_non_cancer"
-        region={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r2_1_non_cancer",
+          ]
         }
-      />
-    </withRouter(SectionErrorBoundary)>
+        sectionName="Variants"
+      >
+        <ConnectedVariantsInRegion
+          datasetId="gnomad_r2_1_non_cancer"
+          region={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -2081,25 +2181,30 @@ exports[`RegionPage with "gnomad_r2_1_non_neuro" dataset has no unexpected chang
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1_non_neuro"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r2_1_non_neuro",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r2_1_non_neuro"
+      section="coverage"
     >
-      <MitochondrialRegionCoverageTrack
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1_non_neuro"
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r2_1_non_neuro",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <MitochondrialRegionCoverageTrack
+          datasetId="gnomad_r2_1_non_neuro"
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r2_1_non_neuro"
       entityDescription="region M:345-456"
@@ -2128,45 +2233,50 @@ exports[`RegionPage with "gnomad_r2_1_non_neuro" dataset has no unexpected chang
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1_non_neuro"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r2_1_non_neuro",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r2_1_non_neuro"
+      section="variants"
     >
-      <MitochondrialVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1_non_neuro"
-        region={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r2_1_non_neuro",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <MitochondrialVariantsInRegion
+          datasetId="gnomad_r2_1_non_neuro"
+          region={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -2281,28 +2391,33 @@ exports[`RegionPage with "gnomad_r2_1_non_neuro" dataset has no unexpected chang
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1_non_neuro"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r2_1_non_neuro",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r2_1_non_neuro"
+      section="coverage"
     >
-      <RegionCoverageTrack
-        chrom="12"
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1_non_neuro"
-        includeExomeCoverage={true}
-        includeGenomeCoverage={true}
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r2_1_non_neuro",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <RegionCoverageTrack
+          chrom="12"
+          datasetId="gnomad_r2_1_non_neuro"
+          includeExomeCoverage={true}
+          includeGenomeCoverage={true}
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r2_1_non_neuro"
       entityDescription="region 12:345-456"
@@ -2331,34 +2446,39 @@ exports[`RegionPage with "gnomad_r2_1_non_neuro" dataset has no unexpected chang
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1_non_neuro"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r2_1_non_neuro",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r2_1_non_neuro"
+      section="variants"
     >
-      <ConnectedVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1_non_neuro"
-        region={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r2_1_non_neuro",
+          ]
         }
-      />
-    </withRouter(SectionErrorBoundary)>
+        sectionName="Variants"
+      >
+        <ConnectedVariantsInRegion
+          datasetId="gnomad_r2_1_non_neuro"
+          region={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -2473,25 +2593,30 @@ exports[`RegionPage with "gnomad_r2_1_non_topmed" dataset has no unexpected chan
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1_non_topmed"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r2_1_non_topmed",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r2_1_non_topmed"
+      section="coverage"
     >
-      <MitochondrialRegionCoverageTrack
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1_non_topmed"
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r2_1_non_topmed",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <MitochondrialRegionCoverageTrack
+          datasetId="gnomad_r2_1_non_topmed"
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r2_1_non_topmed"
       entityDescription="region M:345-456"
@@ -2520,45 +2645,50 @@ exports[`RegionPage with "gnomad_r2_1_non_topmed" dataset has no unexpected chan
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1_non_topmed"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r2_1_non_topmed",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r2_1_non_topmed"
+      section="variants"
     >
-      <MitochondrialVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1_non_topmed"
-        region={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r2_1_non_topmed",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <MitochondrialVariantsInRegion
+          datasetId="gnomad_r2_1_non_topmed"
+          region={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -2673,28 +2803,33 @@ exports[`RegionPage with "gnomad_r2_1_non_topmed" dataset has no unexpected chan
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1_non_topmed"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r2_1_non_topmed",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r2_1_non_topmed"
+      section="coverage"
     >
-      <RegionCoverageTrack
-        chrom="12"
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1_non_topmed"
-        includeExomeCoverage={true}
-        includeGenomeCoverage={true}
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r2_1_non_topmed",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <RegionCoverageTrack
+          chrom="12"
+          datasetId="gnomad_r2_1_non_topmed"
+          includeExomeCoverage={true}
+          includeGenomeCoverage={true}
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r2_1_non_topmed"
       entityDescription="region 12:345-456"
@@ -2723,34 +2858,39 @@ exports[`RegionPage with "gnomad_r2_1_non_topmed" dataset has no unexpected chan
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r2_1_non_topmed"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r2_1_non_topmed",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r2_1_non_topmed"
+      section="variants"
     >
-      <ConnectedVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r2_1_non_topmed"
-        region={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r2_1_non_topmed",
+          ]
         }
-      />
-    </withRouter(SectionErrorBoundary)>
+        sectionName="Variants"
+      >
+        <ConnectedVariantsInRegion
+          datasetId="gnomad_r2_1_non_topmed"
+          region={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -2865,25 +3005,30 @@ exports[`RegionPage with "gnomad_r3" dataset has no unexpected changes for a mit
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r3",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r3"
+      section="coverage"
     >
-      <MitochondrialRegionCoverageTrack
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3"
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r3",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <MitochondrialRegionCoverageTrack
+          datasetId="gnomad_r3"
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r3"
       entityDescription="region M:345-456"
@@ -2932,45 +3077,50 @@ exports[`RegionPage with "gnomad_r3" dataset has no unexpected changes for a mit
         stop={456}
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r3",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r3"
+      section="variants"
     >
-      <MitochondrialVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3"
-        region={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r3",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <MitochondrialVariantsInRegion
+          datasetId="gnomad_r3"
+          region={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -3085,28 +3235,33 @@ exports[`RegionPage with "gnomad_r3" dataset has no unexpected changes for a non
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r3",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r3"
+      section="coverage"
     >
-      <RegionCoverageTrack
-        chrom="12"
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3"
-        includeExomeCoverage={false}
-        includeGenomeCoverage={true}
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r3",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <RegionCoverageTrack
+          chrom="12"
+          datasetId="gnomad_r3"
+          includeExomeCoverage={false}
+          includeGenomeCoverage={true}
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r3"
       entityDescription="region 12:345-456"
@@ -3155,34 +3310,39 @@ exports[`RegionPage with "gnomad_r3" dataset has no unexpected changes for a non
         stop={456}
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r3",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r3"
+      section="variants"
     >
-      <ConnectedVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3"
-        region={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r3",
+          ]
         }
-      />
-    </withRouter(SectionErrorBoundary)>
+        sectionName="Variants"
+      >
+        <ConnectedVariantsInRegion
+          datasetId="gnomad_r3"
+          region={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -3297,25 +3457,30 @@ exports[`RegionPage with "gnomad_r3_controls_and_biobanks" dataset has no unexpe
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_controls_and_biobanks"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r3_controls_and_biobanks",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r3_controls_and_biobanks"
+      section="coverage"
     >
-      <MitochondrialRegionCoverageTrack
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_controls_and_biobanks"
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r3_controls_and_biobanks",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <MitochondrialRegionCoverageTrack
+          datasetId="gnomad_r3_controls_and_biobanks"
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r3_controls_and_biobanks"
       entityDescription="region M:345-456"
@@ -3364,45 +3529,50 @@ exports[`RegionPage with "gnomad_r3_controls_and_biobanks" dataset has no unexpe
         stop={456}
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_controls_and_biobanks"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r3_controls_and_biobanks",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r3_controls_and_biobanks"
+      section="variants"
     >
-      <MitochondrialVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_controls_and_biobanks"
-        region={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r3_controls_and_biobanks",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <MitochondrialVariantsInRegion
+          datasetId="gnomad_r3_controls_and_biobanks"
+          region={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -3517,28 +3687,33 @@ exports[`RegionPage with "gnomad_r3_controls_and_biobanks" dataset has no unexpe
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_controls_and_biobanks"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r3_controls_and_biobanks",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r3_controls_and_biobanks"
+      section="coverage"
     >
-      <RegionCoverageTrack
-        chrom="12"
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_controls_and_biobanks"
-        includeExomeCoverage={false}
-        includeGenomeCoverage={true}
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r3_controls_and_biobanks",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <RegionCoverageTrack
+          chrom="12"
+          datasetId="gnomad_r3_controls_and_biobanks"
+          includeExomeCoverage={false}
+          includeGenomeCoverage={true}
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r3_controls_and_biobanks"
       entityDescription="region 12:345-456"
@@ -3587,34 +3762,39 @@ exports[`RegionPage with "gnomad_r3_controls_and_biobanks" dataset has no unexpe
         stop={456}
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_controls_and_biobanks"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r3_controls_and_biobanks",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r3_controls_and_biobanks"
+      section="variants"
     >
-      <ConnectedVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_controls_and_biobanks"
-        region={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r3_controls_and_biobanks",
+          ]
         }
-      />
-    </withRouter(SectionErrorBoundary)>
+        sectionName="Variants"
+      >
+        <ConnectedVariantsInRegion
+          datasetId="gnomad_r3_controls_and_biobanks"
+          region={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -3729,25 +3909,30 @@ exports[`RegionPage with "gnomad_r3_non_cancer" dataset has no unexpected change
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_non_cancer"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r3_non_cancer",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r3_non_cancer"
+      section="coverage"
     >
-      <MitochondrialRegionCoverageTrack
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_non_cancer"
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r3_non_cancer",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <MitochondrialRegionCoverageTrack
+          datasetId="gnomad_r3_non_cancer"
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r3_non_cancer"
       entityDescription="region M:345-456"
@@ -3796,45 +3981,50 @@ exports[`RegionPage with "gnomad_r3_non_cancer" dataset has no unexpected change
         stop={456}
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_non_cancer"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r3_non_cancer",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r3_non_cancer"
+      section="variants"
     >
-      <MitochondrialVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_non_cancer"
-        region={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r3_non_cancer",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <MitochondrialVariantsInRegion
+          datasetId="gnomad_r3_non_cancer"
+          region={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -3949,28 +4139,33 @@ exports[`RegionPage with "gnomad_r3_non_cancer" dataset has no unexpected change
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_non_cancer"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r3_non_cancer",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r3_non_cancer"
+      section="coverage"
     >
-      <RegionCoverageTrack
-        chrom="12"
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_non_cancer"
-        includeExomeCoverage={false}
-        includeGenomeCoverage={true}
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r3_non_cancer",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <RegionCoverageTrack
+          chrom="12"
+          datasetId="gnomad_r3_non_cancer"
+          includeExomeCoverage={false}
+          includeGenomeCoverage={true}
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r3_non_cancer"
       entityDescription="region 12:345-456"
@@ -4019,34 +4214,39 @@ exports[`RegionPage with "gnomad_r3_non_cancer" dataset has no unexpected change
         stop={456}
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_non_cancer"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r3_non_cancer",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r3_non_cancer"
+      section="variants"
     >
-      <ConnectedVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_non_cancer"
-        region={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r3_non_cancer",
+          ]
         }
-      />
-    </withRouter(SectionErrorBoundary)>
+        sectionName="Variants"
+      >
+        <ConnectedVariantsInRegion
+          datasetId="gnomad_r3_non_cancer"
+          region={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -4161,25 +4361,30 @@ exports[`RegionPage with "gnomad_r3_non_neuro" dataset has no unexpected changes
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_non_neuro"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r3_non_neuro",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r3_non_neuro"
+      section="coverage"
     >
-      <MitochondrialRegionCoverageTrack
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_non_neuro"
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r3_non_neuro",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <MitochondrialRegionCoverageTrack
+          datasetId="gnomad_r3_non_neuro"
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r3_non_neuro"
       entityDescription="region M:345-456"
@@ -4228,45 +4433,50 @@ exports[`RegionPage with "gnomad_r3_non_neuro" dataset has no unexpected changes
         stop={456}
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_non_neuro"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r3_non_neuro",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r3_non_neuro"
+      section="variants"
     >
-      <MitochondrialVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_non_neuro"
-        region={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r3_non_neuro",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <MitochondrialVariantsInRegion
+          datasetId="gnomad_r3_non_neuro"
+          region={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -4381,28 +4591,33 @@ exports[`RegionPage with "gnomad_r3_non_neuro" dataset has no unexpected changes
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_non_neuro"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r3_non_neuro",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r3_non_neuro"
+      section="coverage"
     >
-      <RegionCoverageTrack
-        chrom="12"
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_non_neuro"
-        includeExomeCoverage={false}
-        includeGenomeCoverage={true}
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r3_non_neuro",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <RegionCoverageTrack
+          chrom="12"
+          datasetId="gnomad_r3_non_neuro"
+          includeExomeCoverage={false}
+          includeGenomeCoverage={true}
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r3_non_neuro"
       entityDescription="region 12:345-456"
@@ -4451,34 +4666,39 @@ exports[`RegionPage with "gnomad_r3_non_neuro" dataset has no unexpected changes
         stop={456}
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_non_neuro"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r3_non_neuro",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r3_non_neuro"
+      section="variants"
     >
-      <ConnectedVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_non_neuro"
-        region={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r3_non_neuro",
+          ]
         }
-      />
-    </withRouter(SectionErrorBoundary)>
+        sectionName="Variants"
+      >
+        <ConnectedVariantsInRegion
+          datasetId="gnomad_r3_non_neuro"
+          region={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -4593,25 +4813,30 @@ exports[`RegionPage with "gnomad_r3_non_topmed" dataset has no unexpected change
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_non_topmed"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r3_non_topmed",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r3_non_topmed"
+      section="coverage"
     >
-      <MitochondrialRegionCoverageTrack
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_non_topmed"
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r3_non_topmed",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <MitochondrialRegionCoverageTrack
+          datasetId="gnomad_r3_non_topmed"
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r3_non_topmed"
       entityDescription="region M:345-456"
@@ -4660,45 +4885,50 @@ exports[`RegionPage with "gnomad_r3_non_topmed" dataset has no unexpected change
         stop={456}
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_non_topmed"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r3_non_topmed",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r3_non_topmed"
+      section="variants"
     >
-      <MitochondrialVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_non_topmed"
-        region={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r3_non_topmed",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <MitochondrialVariantsInRegion
+          datasetId="gnomad_r3_non_topmed"
+          region={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -4813,28 +5043,33 @@ exports[`RegionPage with "gnomad_r3_non_topmed" dataset has no unexpected change
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_non_topmed"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r3_non_topmed",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r3_non_topmed"
+      section="coverage"
     >
-      <RegionCoverageTrack
-        chrom="12"
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_non_topmed"
-        includeExomeCoverage={false}
-        includeGenomeCoverage={true}
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r3_non_topmed",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <RegionCoverageTrack
+          chrom="12"
+          datasetId="gnomad_r3_non_topmed"
+          includeExomeCoverage={false}
+          includeGenomeCoverage={true}
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r3_non_topmed"
       entityDescription="region 12:345-456"
@@ -4883,34 +5118,39 @@ exports[`RegionPage with "gnomad_r3_non_topmed" dataset has no unexpected change
         stop={456}
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_non_topmed"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r3_non_topmed",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r3_non_topmed"
+      section="variants"
     >
-      <ConnectedVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_non_topmed"
-        region={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r3_non_topmed",
+          ]
         }
-      />
-    </withRouter(SectionErrorBoundary)>
+        sectionName="Variants"
+      >
+        <ConnectedVariantsInRegion
+          datasetId="gnomad_r3_non_topmed"
+          region={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -5025,25 +5265,30 @@ exports[`RegionPage with "gnomad_r3_non_v2" dataset has no unexpected changes fo
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_non_v2"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r3_non_v2",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r3_non_v2"
+      section="coverage"
     >
-      <MitochondrialRegionCoverageTrack
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_non_v2"
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r3_non_v2",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <MitochondrialRegionCoverageTrack
+          datasetId="gnomad_r3_non_v2"
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r3_non_v2"
       entityDescription="region M:345-456"
@@ -5092,45 +5337,50 @@ exports[`RegionPage with "gnomad_r3_non_v2" dataset has no unexpected changes fo
         stop={456}
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_non_v2"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r3_non_v2",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r3_non_v2"
+      section="variants"
     >
-      <MitochondrialVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_non_v2"
-        region={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r3_non_v2",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <MitochondrialVariantsInRegion
+          datasetId="gnomad_r3_non_v2"
+          region={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -5245,28 +5495,33 @@ exports[`RegionPage with "gnomad_r3_non_v2" dataset has no unexpected changes fo
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_non_v2"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r3_non_v2",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r3_non_v2"
+      section="coverage"
     >
-      <RegionCoverageTrack
-        chrom="12"
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_non_v2"
-        includeExomeCoverage={false}
-        includeGenomeCoverage={true}
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r3_non_v2",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <RegionCoverageTrack
+          chrom="12"
+          datasetId="gnomad_r3_non_v2"
+          includeExomeCoverage={false}
+          includeGenomeCoverage={true}
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r3_non_v2"
       entityDescription="region 12:345-456"
@@ -5315,34 +5570,39 @@ exports[`RegionPage with "gnomad_r3_non_v2" dataset has no unexpected changes fo
         stop={456}
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r3_non_v2"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r3_non_v2",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r3_non_v2"
+      section="variants"
     >
-      <ConnectedVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r3_non_v2"
-        region={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r3_non_v2",
+          ]
         }
-      />
-    </withRouter(SectionErrorBoundary)>
+        sectionName="Variants"
+      >
+        <ConnectedVariantsInRegion
+          datasetId="gnomad_r3_non_v2"
+          region={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -5457,25 +5717,30 @@ exports[`RegionPage with "gnomad_r4" dataset has no unexpected changes for a mit
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r4"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r4",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r4"
+      section="coverage"
     >
-      <MitochondrialRegionCoverageTrack
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r4"
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r4",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <MitochondrialRegionCoverageTrack
+          datasetId="gnomad_r4"
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r4"
       entityDescription="region M:345-456"
@@ -5524,45 +5789,50 @@ exports[`RegionPage with "gnomad_r4" dataset has no unexpected changes for a mit
         stop={456}
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r4"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r4",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r4"
+      section="variants"
     >
-      <MitochondrialVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r4"
-        region={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r4",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <MitochondrialVariantsInRegion
+          datasetId="gnomad_r4"
+          region={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -5677,28 +5947,33 @@ exports[`RegionPage with "gnomad_r4" dataset has no unexpected changes for a non
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r4"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r4",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r4"
+      section="coverage"
     >
-      <RegionCoverageTrack
-        chrom="12"
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r4"
-        includeExomeCoverage={true}
-        includeGenomeCoverage={true}
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r4",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <RegionCoverageTrack
+          chrom="12"
+          datasetId="gnomad_r4"
+          includeExomeCoverage={true}
+          includeGenomeCoverage={true}
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r4"
       entityDescription="region 12:345-456"
@@ -5747,34 +6022,39 @@ exports[`RegionPage with "gnomad_r4" dataset has no unexpected changes for a non
         stop={456}
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r4"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r4",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r4"
+      section="variants"
     >
-      <ConnectedVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r4"
-        region={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r4",
+          ]
         }
-      />
-    </withRouter(SectionErrorBoundary)>
+        sectionName="Variants"
+      >
+        <ConnectedVariantsInRegion
+          datasetId="gnomad_r4"
+          region={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -5889,25 +6169,30 @@ exports[`RegionPage with "gnomad_r4_non_ukb" dataset has no unexpected changes f
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r4_non_ukb"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r4_non_ukb",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r4_non_ukb"
+      section="coverage"
     >
-      <MitochondrialRegionCoverageTrack
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r4_non_ukb"
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r4_non_ukb",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <MitochondrialRegionCoverageTrack
+          datasetId="gnomad_r4_non_ukb"
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r4_non_ukb"
       entityDescription="region M:345-456"
@@ -5956,45 +6241,50 @@ exports[`RegionPage with "gnomad_r4_non_ukb" dataset has no unexpected changes f
         stop={456}
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r4_non_ukb"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_r4_non_ukb",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_r4_non_ukb"
+      section="variants"
     >
-      <MitochondrialVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r4_non_ukb"
-        region={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_r4_non_ukb",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <MitochondrialVariantsInRegion
+          datasetId="gnomad_r4_non_ukb"
+          region={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -6109,28 +6399,33 @@ exports[`RegionPage with "gnomad_r4_non_ukb" dataset has no unexpected changes f
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r4_non_ukb"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r4_non_ukb",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r4_non_ukb"
+      section="coverage"
     >
-      <RegionCoverageTrack
-        chrom="12"
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r4_non_ukb"
-        includeExomeCoverage={true}
-        includeGenomeCoverage={true}
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r4_non_ukb",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <RegionCoverageTrack
+          chrom="12"
+          datasetId="gnomad_r4_non_ukb"
+          includeExomeCoverage={true}
+          includeGenomeCoverage={true}
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_r4_non_ukb"
       entityDescription="region 12:345-456"
@@ -6179,34 +6474,39 @@ exports[`RegionPage with "gnomad_r4_non_ukb" dataset has no unexpected changes f
         stop={456}
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_r4_non_ukb"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_r4_non_ukb",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_r4_non_ukb"
+      section="variants"
     >
-      <ConnectedVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_r4_non_ukb"
-        region={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_r4_non_ukb",
+          ]
         }
-      />
-    </withRouter(SectionErrorBoundary)>
+        sectionName="Variants"
+      >
+        <ConnectedVariantsInRegion
+          datasetId="gnomad_r4_non_ukb"
+          region={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -6321,25 +6621,30 @@ exports[`RegionPage with "gnomad_sv_r2_1" dataset has no unexpected changes for 
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_sv_r2_1"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_sv_r2_1",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_sv_r2_1"
+      section="coverage"
     >
-      <MitochondrialRegionCoverageTrack
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_sv_r2_1"
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_sv_r2_1",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <MitochondrialRegionCoverageTrack
+          datasetId="gnomad_sv_r2_1"
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_sv_r2_1"
       entityDescription="region M:345-456"
@@ -6368,45 +6673,50 @@ exports[`RegionPage with "gnomad_sv_r2_1" dataset has no unexpected changes for 
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_sv_r2_1"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_sv_r2_1",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_sv_r2_1"
+      section="variants"
     >
-      <StructuralVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_sv_r2_1"
-        region={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_sv_r2_1",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <StructuralVariantsInRegion
+          datasetId="gnomad_sv_r2_1"
+          region={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -6521,28 +6831,33 @@ exports[`RegionPage with "gnomad_sv_r2_1" dataset has no unexpected changes for 
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_sv_r2_1"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_sv_r2_1",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_sv_r2_1"
+      section="coverage"
     >
-      <RegionCoverageTrack
-        chrom="12"
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_sv_r2_1"
-        includeExomeCoverage={false}
-        includeGenomeCoverage={true}
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_sv_r2_1",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <RegionCoverageTrack
+          chrom="12"
+          datasetId="gnomad_sv_r2_1"
+          includeExomeCoverage={false}
+          includeGenomeCoverage={true}
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_sv_r2_1"
       entityDescription="region 12:345-456"
@@ -6571,45 +6886,50 @@ exports[`RegionPage with "gnomad_sv_r2_1" dataset has no unexpected changes for 
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_sv_r2_1"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_sv_r2_1",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_sv_r2_1"
+      section="variants"
     >
-      <StructuralVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_sv_r2_1"
-        region={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_sv_r2_1",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <StructuralVariantsInRegion
+          datasetId="gnomad_sv_r2_1"
+          region={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -6724,25 +7044,30 @@ exports[`RegionPage with "gnomad_sv_r2_1_controls" dataset has no unexpected cha
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_sv_r2_1_controls"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_sv_r2_1_controls",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_sv_r2_1_controls"
+      section="coverage"
     >
-      <MitochondrialRegionCoverageTrack
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_sv_r2_1_controls"
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_sv_r2_1_controls",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <MitochondrialRegionCoverageTrack
+          datasetId="gnomad_sv_r2_1_controls"
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_sv_r2_1_controls"
       entityDescription="region M:345-456"
@@ -6771,45 +7096,50 @@ exports[`RegionPage with "gnomad_sv_r2_1_controls" dataset has no unexpected cha
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_sv_r2_1_controls"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_sv_r2_1_controls",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_sv_r2_1_controls"
+      section="variants"
     >
-      <StructuralVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_sv_r2_1_controls"
-        region={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_sv_r2_1_controls",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <StructuralVariantsInRegion
+          datasetId="gnomad_sv_r2_1_controls"
+          region={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -6924,28 +7254,33 @@ exports[`RegionPage with "gnomad_sv_r2_1_controls" dataset has no unexpected cha
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_sv_r2_1_controls"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_sv_r2_1_controls",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_sv_r2_1_controls"
+      section="coverage"
     >
-      <RegionCoverageTrack
-        chrom="12"
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_sv_r2_1_controls"
-        includeExomeCoverage={false}
-        includeGenomeCoverage={true}
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_sv_r2_1_controls",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <RegionCoverageTrack
+          chrom="12"
+          datasetId="gnomad_sv_r2_1_controls"
+          includeExomeCoverage={false}
+          includeGenomeCoverage={true}
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_sv_r2_1_controls"
       entityDescription="region 12:345-456"
@@ -6974,45 +7309,50 @@ exports[`RegionPage with "gnomad_sv_r2_1_controls" dataset has no unexpected cha
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_sv_r2_1_controls"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_sv_r2_1_controls",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_sv_r2_1_controls"
+      section="variants"
     >
-      <StructuralVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_sv_r2_1_controls"
-        region={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_sv_r2_1_controls",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <StructuralVariantsInRegion
+          datasetId="gnomad_sv_r2_1_controls"
+          region={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -7127,25 +7467,30 @@ exports[`RegionPage with "gnomad_sv_r2_1_non_neuro" dataset has no unexpected ch
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_sv_r2_1_non_neuro"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_sv_r2_1_non_neuro",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_sv_r2_1_non_neuro"
+      section="coverage"
     >
-      <MitochondrialRegionCoverageTrack
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_sv_r2_1_non_neuro"
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_sv_r2_1_non_neuro",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <MitochondrialRegionCoverageTrack
+          datasetId="gnomad_sv_r2_1_non_neuro"
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_sv_r2_1_non_neuro"
       entityDescription="region M:345-456"
@@ -7174,45 +7519,50 @@ exports[`RegionPage with "gnomad_sv_r2_1_non_neuro" dataset has no unexpected ch
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_sv_r2_1_non_neuro"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_sv_r2_1_non_neuro",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_sv_r2_1_non_neuro"
+      section="variants"
     >
-      <StructuralVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_sv_r2_1_non_neuro"
-        region={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_sv_r2_1_non_neuro",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <StructuralVariantsInRegion
+          datasetId="gnomad_sv_r2_1_non_neuro"
+          region={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -7327,28 +7677,33 @@ exports[`RegionPage with "gnomad_sv_r2_1_non_neuro" dataset has no unexpected ch
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_sv_r2_1_non_neuro"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_sv_r2_1_non_neuro",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_sv_r2_1_non_neuro"
+      section="coverage"
     >
-      <RegionCoverageTrack
-        chrom="12"
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_sv_r2_1_non_neuro"
-        includeExomeCoverage={false}
-        includeGenomeCoverage={true}
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_sv_r2_1_non_neuro",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <RegionCoverageTrack
+          chrom="12"
+          datasetId="gnomad_sv_r2_1_non_neuro"
+          includeExomeCoverage={false}
+          includeGenomeCoverage={true}
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_sv_r2_1_non_neuro"
       entityDescription="region 12:345-456"
@@ -7377,45 +7732,50 @@ exports[`RegionPage with "gnomad_sv_r2_1_non_neuro" dataset has no unexpected ch
         }
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_sv_r2_1_non_neuro"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_sv_r2_1_non_neuro",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_sv_r2_1_non_neuro"
+      section="variants"
     >
-      <StructuralVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_sv_r2_1_non_neuro"
-        region={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_sv_r2_1_non_neuro",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh37",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <StructuralVariantsInRegion
+          datasetId="gnomad_sv_r2_1_non_neuro"
+          region={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh37",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -7530,25 +7890,30 @@ exports[`RegionPage with "gnomad_sv_r4" dataset has no unexpected changes for a 
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_sv_r4"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_sv_r4",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_sv_r4"
+      section="coverage"
     >
-      <MitochondrialRegionCoverageTrack
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_sv_r4"
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_sv_r4",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <MitochondrialRegionCoverageTrack
+          datasetId="gnomad_sv_r4"
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_sv_r4"
       entityDescription="region M:345-456"
@@ -7597,45 +7962,50 @@ exports[`RegionPage with "gnomad_sv_r4" dataset has no unexpected changes for a 
         stop={456}
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_sv_r4"
-      entityDescription="region M:345-456"
-      resetKeys={
-        [
-          "M",
-          345,
-          456,
-          "gnomad_sv_r4",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="M-345-456-gnomad_sv_r4"
+      section="variants"
     >
-      <StructuralVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_sv_r4"
-        region={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region M:345-456"
+        resetKeys={
+          [
+            "M",
+            345,
+            456,
+            "gnomad_sv_r4",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "M",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <StructuralVariantsInRegion
+          datasetId="gnomad_sv_r4"
+          region={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "M",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;
@@ -7750,28 +8120,33 @@ exports[`RegionPage with "gnomad_sv_r4" dataset has no unexpected changes for a 
     rightPanelWidth={80}
     width={994}
   >
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_sv_r4"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_sv_r4",
-        ]
-      }
-      sectionName="Region coverage"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_sv_r4"
+      section="coverage"
     >
-      <RegionCoverageTrack
-        chrom="12"
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_sv_r4"
-        includeExomeCoverage={false}
-        includeGenomeCoverage={true}
-        start={345}
-        stop={456}
-      />
-    </withRouter(SectionErrorBoundary)>
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_sv_r4",
+          ]
+        }
+        sectionName="Region coverage"
+      >
+        <RegionCoverageTrack
+          chrom="12"
+          datasetId="gnomad_sv_r4"
+          includeExomeCoverage={false}
+          includeGenomeCoverage={true}
+          start={345}
+          stop={456}
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
     <withRouter(SectionErrorBoundary)
       datasetId="gnomad_sv_r4"
       entityDescription="region 12:345-456"
@@ -7820,45 +8195,50 @@ exports[`RegionPage with "gnomad_sv_r4" dataset has no unexpected changes for a 
         stop={456}
       />
     </withRouter(SectionErrorBoundary)>
-    <withRouter(SectionErrorBoundary)
-      datasetId="gnomad_sv_r4"
-      entityDescription="region 12:345-456"
-      resetKeys={
-        [
-          "12",
-          345,
-          456,
-          "gnomad_sv_r4",
-        ]
-      }
-      sectionName="Variants"
+    <HolidayModeLoadOnRequest
+      currentPageKey="12-345-456-gnomad_sv_r4"
+      section="variants"
     >
-      <StructuralVariantsInRegion
+      <withRouter(SectionErrorBoundary)
         datasetId="gnomad_sv_r4"
-        region={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
-          }
+        entityDescription="region 12:345-456"
+        resetKeys={
+          [
+            "12",
+            345,
+            456,
+            "gnomad_sv_r4",
+          ]
         }
-        zoomRegion={
-          {
-            "chrom": "12",
-            "genes": [],
-            "non_coding_constraints": [],
-            "reference_genome": "GRCh38",
-            "short_tandem_repeats": [],
-            "start": 345,
-            "stop": 456,
+        sectionName="Variants"
+      >
+        <StructuralVariantsInRegion
+          datasetId="gnomad_sv_r4"
+          region={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
           }
-        }
-      />
-    </withRouter(SectionErrorBoundary)>
+          zoomRegion={
+            {
+              "chrom": "12",
+              "genes": [],
+              "non_coding_constraints": [],
+              "reference_genome": "GRCh38",
+              "short_tandem_repeats": [],
+              "start": 345,
+              "stop": 456,
+            }
+          }
+        />
+      </withRouter(SectionErrorBoundary)>
+    </HolidayModeLoadOnRequest>
   </GnomadRegionViewer>
 </TrackPage>
 `;

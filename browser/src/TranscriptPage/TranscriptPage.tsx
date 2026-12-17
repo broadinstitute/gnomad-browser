@@ -18,6 +18,7 @@ import GnomadPageHeading from '../GnomadPageHeading'
 import InfoButton from '../help/InfoButton'
 import RegionViewer from '../RegionViewer/ZoomableRegionViewer'
 import { useSectionErrorBoundary } from '../SectionErrorBoundary'
+import HolidayModeLoadOnRequest from '../HolidayMode'
 import { TrackPage, TrackPageSection } from '../TrackPage'
 import { useWindowSize } from '../windowSize'
 
@@ -137,6 +138,7 @@ const TranscriptPage = ({ datasetId, transcript }: Props) => {
     datasetId,
     [transcript.transcript_id, datasetId]
   )
+  const currentPageKey = `${transcript.transcript_id}-${datasetId}`
 
   return (
     <TrackPage>
@@ -194,22 +196,24 @@ const TranscriptPage = ({ datasetId, transcript }: Props) => {
         zoomRegion={zoomRegion}
         onChangeZoomRegion={setZoomRegion}
       >
-        {transcript.chrom === 'M'
-          ? wrapWithSectionErrorBoundary(
-              'Transcript coverage',
-              <MitochondrialTranscriptCoverageTrack
-                datasetId={datasetId}
-                transcriptId={transcript.transcript_id}
-              />
-            )
-          : wrapWithSectionErrorBoundary(
-              'Transcript coverage',
-              <TranscriptCoverageTrack
-                datasetId={datasetId}
-                transcriptId={transcript.transcript_id}
-                includeExomeCoverage={transcriptsHaveExomeCoverage(datasetId)}
-              />
-            )}
+        <HolidayModeLoadOnRequest section="coverage" currentPageKey={currentPageKey}>
+          {transcript.chrom === 'M'
+            ? wrapWithSectionErrorBoundary(
+                'Transcript coverage',
+                <MitochondrialTranscriptCoverageTrack
+                  datasetId={datasetId}
+                  transcriptId={transcript.transcript_id}
+                />
+              )
+            : wrapWithSectionErrorBoundary(
+                'Transcript coverage',
+                <TranscriptCoverageTrack
+                  datasetId={datasetId}
+                  transcriptId={transcript.transcript_id}
+                  includeExomeCoverage={transcriptsHaveExomeCoverage(datasetId)}
+                />
+              )}
+        </HolidayModeLoadOnRequest>
 
         {/* @ts-expect-error TS(2769) FIXME: No overload matches this call. */}
         <ControlPanel marginLeft={100} width={regionViewerWidth - 100 - (isSmallScreen ? 0 : 80)}>
@@ -277,25 +281,27 @@ const TranscriptPage = ({ datasetId, transcript }: Props) => {
           </div>
         )}
 
-        {transcript.chrom === 'M'
-          ? wrapWithSectionErrorBoundary(
-              'Variants',
-              <MitochondrialVariantsInTranscript
-                datasetId={datasetId}
-                transcript={transcript}
-                zoomRegion={zoomRegion}
-              />
-            )
-          : wrapWithSectionErrorBoundary(
-              'Variants',
-              <VariantsInTranscript
-                datasetId={datasetId}
-                // @ts-expect-error TS(2322) FIXME: Type '{ datasetId: string; includeUTRs: boolean; t... Remove this comment to see the full error message
-                includeUTRs={includeUTRs}
-                transcript={transcript}
-                zoomRegion={zoomRegion}
-              />
-            )}
+        <HolidayModeLoadOnRequest section="variants" currentPageKey={currentPageKey}>
+          {transcript.chrom === 'M'
+            ? wrapWithSectionErrorBoundary(
+                'Variants',
+                <MitochondrialVariantsInTranscript
+                  datasetId={datasetId}
+                  transcript={transcript}
+                  zoomRegion={zoomRegion}
+                />
+              )
+            : wrapWithSectionErrorBoundary(
+                'Variants',
+                <VariantsInTranscript
+                  datasetId={datasetId}
+                  // @ts-expect-error TS(2322) FIXME: Type '{ datasetId: string; includeUTRs: boolean; t... Remove this comment to see the full error message
+                  includeUTRs={includeUTRs}
+                  transcript={transcript}
+                  zoomRegion={zoomRegion}
+                />
+              )}
+        </HolidayModeLoadOnRequest>
       </RegionViewer>
     </TrackPage>
   )
