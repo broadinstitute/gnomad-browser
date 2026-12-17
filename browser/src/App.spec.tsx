@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals'
 
-import { scrollToAnchorOrStartOfPage } from './App'
+import React from 'react'
+import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+
+import { SiteBanner, scrollToAnchorOrStartOfPage } from './App'
 
 describe('App hash scrolling', () => {
   beforeEach(() => {
@@ -41,5 +45,28 @@ describe('App hash scrolling', () => {
     scrollToAnchorOrStartOfPage({ hash: '' })
     expect(window.scrollTo).toHaveBeenCalledWith(0, 0)
     expect(jest.getTimerCount()).toBe(0)
+  })
+})
+
+describe('SiteBanner', () => {
+  test('shows the holiday mode banner during holiday mode', () => {
+    jest.setSystemTime(new Date('2026-12-25T12:00:00Z'))
+    render(
+      <MemoryRouter>
+        <SiteBanner />
+      </MemoryRouter>
+    )
+    expect(screen.getByRole('link', { name: 'Read more' }).getAttribute('href')).toBe(
+      '/help/holiday-mode'
+    )
+  })
+
+  test('shows nothing outside holiday mode', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <SiteBanner />
+      </MemoryRouter>
+    )
+    expect(container.innerHTML).toBe('')
   })
 })
