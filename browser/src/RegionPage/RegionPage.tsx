@@ -18,6 +18,7 @@ import Link from '../Link'
 import RegionalGenomicConstraintTrack from '../RegionalGenomicConstraintTrack'
 import RegionViewer from '../RegionViewer/RegionViewer'
 import { useSectionErrorBoundary } from '../SectionErrorBoundary'
+import HolidayModeLoadOnRequest from '../HolidayMode'
 import { TrackPage, TrackPageSection } from '../TrackPage'
 import { useWindowSize } from '../windowSize'
 
@@ -111,6 +112,7 @@ const RegionPage = ({ datasetId, region }: RegionPageProps) => {
     datasetId,
     [chrom, start, stop, datasetId]
   )
+  const currentPageKey = `${chrom}-${start}-${stop}-${datasetId}`
 
   const nccToRegion = (ncc: NonCodingConstraint) => {
     return {
@@ -172,22 +174,24 @@ const RegionPage = ({ datasetId, region }: RegionPageProps) => {
         rightPanelWidth={isSmallScreen ? 0 : 80}
         width={regionViewerWidth}
       >
-        {region.chrom === 'M'
-          ? wrapWithSectionErrorBoundary(
-              'Region coverage',
-              <MitochondrialRegionCoverageTrack datasetId={datasetId} start={start} stop={stop} />
-            )
-          : wrapWithSectionErrorBoundary(
-              'Region coverage',
-              <RegionCoverageTrack
-                datasetId={datasetId}
-                chrom={chrom}
-                includeExomeCoverage={regionsHaveExomeCoverage(datasetId)}
-                includeGenomeCoverage={regionsHaveGenomeCoverage(datasetId)}
-                start={start}
-                stop={stop}
-              />
-            )}
+        <HolidayModeLoadOnRequest section="coverage" currentPageKey={currentPageKey}>
+          {region.chrom === 'M'
+            ? wrapWithSectionErrorBoundary(
+                'Region coverage',
+                <MitochondrialRegionCoverageTrack datasetId={datasetId} start={start} stop={stop} />
+              )
+            : wrapWithSectionErrorBoundary(
+                'Region coverage',
+                <RegionCoverageTrack
+                  datasetId={datasetId}
+                  chrom={chrom}
+                  includeExomeCoverage={regionsHaveExomeCoverage(datasetId)}
+                  includeGenomeCoverage={regionsHaveGenomeCoverage(datasetId)}
+                  start={start}
+                  stop={stop}
+                />
+              )}
+        </HolidayModeLoadOnRequest>
 
         {wrapWithSectionErrorBoundary(
           'Genes in region',
@@ -207,7 +211,9 @@ const RegionPage = ({ datasetId, region }: RegionPageProps) => {
               }
             />
           )}
-        {wrapWithSectionErrorBoundary('Variants', variantsInRegion(datasetId, region))}
+        <HolidayModeLoadOnRequest section="variants" currentPageKey={currentPageKey}>
+          {wrapWithSectionErrorBoundary('Variants', variantsInRegion(datasetId, region))}
+        </HolidayModeLoadOnRequest>
       </RegionViewer>
     </TrackPage>
   )
