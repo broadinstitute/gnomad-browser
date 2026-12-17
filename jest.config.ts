@@ -16,7 +16,10 @@ module.exports = {
         '^lodash-es$': 'lodash',
       },
       testMatch: ['<rootDir>/browser/**/*.spec.(js|jsx|ts|tsx)'],
-      setupFilesAfterEnv: ['@testing-library/jest-dom'],
+      setupFilesAfterEnv: [
+        '@testing-library/jest-dom',
+        '<rootDir>/tests/fixedDateOutsideHolidayMode.ts',
+      ],
       testEnvironment: 'jsdom',
       preset: 'ts-jest',
     },

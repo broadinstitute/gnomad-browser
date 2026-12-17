@@ -43,6 +43,7 @@ import RegionalMissenseConstraintTrack, {
 import RegionCoverageTrack from '../RegionPage/RegionCoverageTrack'
 import RegionViewer from '../RegionViewer/ZoomableRegionViewer'
 import { useSectionErrorBoundary } from '../SectionErrorBoundary'
+import HolidayModeLoadOnRequest from '../HolidayMode'
 import { TrackPage, TrackPageSection } from '../TrackPage'
 import { useWindowSize } from '../windowSize'
 
@@ -365,6 +366,7 @@ const GenePage = ({ datasetId, gene, geneId }: Props) => {
     datasetId,
     [gene.gene_id, datasetId]
   )
+  const currentPageKey = `${gene.gene_id}-${datasetId}`
 
   return (
     <TrackPage>
@@ -467,32 +469,34 @@ const GenePage = ({ datasetId, gene, geneId }: Props) => {
         zoomRegion={zoomRegion}
         onChangeZoomRegion={setZoomRegion}
       >
-        {/* eslint-disable-next-line no-nested-ternary */}
-        {!hasExons(datasetId)
-          ? wrapWithSectionErrorBoundary(
-              'Gene coverage',
-              <RegionCoverageTrack
-                chrom={gene.chrom}
-                datasetId={datasetId}
-                includeExomeCoverage={false}
-                start={gene.start}
-                stop={gene.stop}
-              />
-            )
-          : gene.chrom === 'M'
-          ? wrapWithSectionErrorBoundary(
-              'Gene coverage',
-              <MitochondrialGeneCoverageTrack datasetId={datasetId} geneId={geneId} />
-            )
-          : wrapWithSectionErrorBoundary(
-              'Gene coverage',
-              <GeneCoverageTrack
-                datasetId={datasetId}
-                geneId={geneId}
-                includeExomeCoverage={genesHaveExomeCoverage(datasetId)}
-                includeGenomeCoverage={genesHaveGenomeCoverage(datasetId)}
-              />
-            )}
+        <HolidayModeLoadOnRequest section="coverage" currentPageKey={currentPageKey}>
+          {/* eslint-disable-next-line no-nested-ternary */}
+          {!hasExons(datasetId)
+            ? wrapWithSectionErrorBoundary(
+                'Gene coverage',
+                <RegionCoverageTrack
+                  chrom={gene.chrom}
+                  datasetId={datasetId}
+                  includeExomeCoverage={false}
+                  start={gene.start}
+                  stop={gene.stop}
+                />
+              )
+            : gene.chrom === 'M'
+            ? wrapWithSectionErrorBoundary(
+                'Gene coverage',
+                <MitochondrialGeneCoverageTrack datasetId={datasetId} geneId={geneId} />
+              )
+            : wrapWithSectionErrorBoundary(
+                'Gene coverage',
+                <GeneCoverageTrack
+                  datasetId={datasetId}
+                  geneId={geneId}
+                  includeExomeCoverage={genesHaveExomeCoverage(datasetId)}
+                  includeGenomeCoverage={genesHaveGenomeCoverage(datasetId)}
+                />
+              )}
+        </HolidayModeLoadOnRequest>
 
         {/* @ts-expect-error TS(2769) FIXME: No overload matches this call. */}
         <ControlPanel marginLeft={100} width={regionViewerWidth - 100 - (isSmallScreen ? 0 : 80)}>
@@ -661,38 +665,48 @@ const GenePage = ({ datasetId, gene, geneId }: Props) => {
             />
           )}
 
-        {/* eslint-disable-next-line no-nested-ternary */}
-        {hasStructuralVariants(datasetId)
-          ? wrapWithSectionErrorBoundary(
-              'Variants',
-              <StructuralVariantsInGene datasetId={datasetId} gene={gene} zoomRegion={zoomRegion} />
-            )
-          : // eslint-disable-next-line no-nested-ternary
-          hasCopyNumberVariants(datasetId)
-          ? wrapWithSectionErrorBoundary(
-              'Variants',
-              <CopyNumberVariantsInGene datasetId={datasetId} gene={gene} zoomRegion={zoomRegion} />
-            )
-          : gene.chrom === 'M'
-          ? wrapWithSectionErrorBoundary(
-              'Variants',
-              <MitochondrialVariantsInGene
-                datasetId={datasetId}
-                gene={gene}
-                zoomRegion={zoomRegion}
-              />
-            )
-          : wrapWithSectionErrorBoundary(
-              'Variants',
-              <VariantsInGene
-                datasetId={datasetId}
-                gene={gene}
-                includeNonCodingTranscripts={includeNonCodingTranscripts}
-                includeUTRs={includeUTRs}
-                zoomRegion={zoomRegion}
-                hasOnlyNonCodingTranscripts={!hasCodingExons && hasNonCodingTranscripts}
-              />
-            )}
+        <HolidayModeLoadOnRequest section="variants" currentPageKey={currentPageKey}>
+          {/* eslint-disable-next-line no-nested-ternary */}
+          {hasStructuralVariants(datasetId)
+            ? wrapWithSectionErrorBoundary(
+                'Variants',
+                <StructuralVariantsInGene
+                  datasetId={datasetId}
+                  gene={gene}
+                  zoomRegion={zoomRegion}
+                />
+              )
+            : // eslint-disable-next-line no-nested-ternary
+            hasCopyNumberVariants(datasetId)
+            ? wrapWithSectionErrorBoundary(
+                'Variants',
+                <CopyNumberVariantsInGene
+                  datasetId={datasetId}
+                  gene={gene}
+                  zoomRegion={zoomRegion}
+                />
+              )
+            : gene.chrom === 'M'
+            ? wrapWithSectionErrorBoundary(
+                'Variants',
+                <MitochondrialVariantsInGene
+                  datasetId={datasetId}
+                  gene={gene}
+                  zoomRegion={zoomRegion}
+                />
+              )
+            : wrapWithSectionErrorBoundary(
+                'Variants',
+                <VariantsInGene
+                  datasetId={datasetId}
+                  gene={gene}
+                  includeNonCodingTranscripts={includeNonCodingTranscripts}
+                  includeUTRs={includeUTRs}
+                  zoomRegion={zoomRegion}
+                  hasOnlyNonCodingTranscripts={!hasCodingExons && hasNonCodingTranscripts}
+                />
+              )}
+        </HolidayModeLoadOnRequest>
       </RegionViewer>
     </TrackPage>
   )

@@ -15,6 +15,14 @@ const NotLoadedSpacer = styled.div`
   margin-bottom: 10rem;
 `
 
+const InPlaceOfSectionControls = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 13rem;
+  text-align: center;
+`
+
 const readAlwaysLoad = (storageKey: string): boolean => {
   try {
     return localStorage.getItem(storageKey) === 'true'
@@ -31,6 +39,8 @@ const saveAlwaysLoad = (storageKey: string, alwaysLoad: boolean) => {
   }
 }
 
+export type LoadOnRequestPlacement = 'aboveSection' | 'inPlaceOfSection'
+
 export type LoadOnRequestConfig = {
   helpTopic: string
   loadOnceButtonId: string
@@ -44,48 +54,64 @@ export type LoadOnRequestConfig = {
 
 type LoadOnRequestProps = {
   config: LoadOnRequestConfig
+  placement?: LoadOnRequestPlacement
   children: ReactNode
 }
 
-const LoadOnRequest = ({ config, children }: LoadOnRequestProps) => {
+const LoadOnRequest = ({ config, placement = 'aboveSection', children }: LoadOnRequestProps) => {
   const [loadOnce, setLoadOnce] = useState<boolean>(false)
   const [alwaysLoad, setAlwaysLoad] = useState<boolean>(() =>
     readAlwaysLoad(config.alwaysLoadStorageKey)
   )
 
+  const isLoaded = loadOnce || alwaysLoad
+
+  const controls = (
+    <>
+      <InfoButton topic={config.helpTopic} />{' '}
+      <Button
+        id={config.loadOnceButtonId}
+        disabled={loadOnce}
+        onClick={() => {
+          logButtonClick(config.loadOnceAnalyticsLabel)
+          setLoadOnce(!loadOnce)
+        }}
+      >
+        {config.loadOnceLabel}
+      </Button>
+      <div>
+        <br />
+        <CheckboxInput
+          id={config.alwaysLoadCheckboxId}
+          checked={alwaysLoad}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+            if (e.target.checked) {
+              logButtonClick(config.alwaysLoadAnalyticsLabel)
+            }
+            setAlwaysLoad(e.target.checked)
+            saveAlwaysLoad(config.alwaysLoadStorageKey, e.target.checked)
+            setLoadOnce(true)
+          }}
+        />
+        {config.alwaysLoadLabel}
+      </div>
+    </>
+  )
+
+  if (placement === 'inPlaceOfSection') {
+    const inPlaceOfSectionControls = (
+      <InPlaceOfSectionControls>
+        <div>{controls}</div>
+      </InPlaceOfSectionControls>
+    )
+    return <>{isLoaded ? children : inPlaceOfSectionControls}</>
+  }
+
   return (
     <>
-      <LoadOnRequestControls>
-        <InfoButton topic={config.helpTopic} />{' '}
-        <Button
-          id={config.loadOnceButtonId}
-          disabled={loadOnce}
-          onClick={() => {
-            logButtonClick(config.loadOnceAnalyticsLabel)
-            setLoadOnce(!loadOnce)
-          }}
-        >
-          {config.loadOnceLabel}
-        </Button>
-        <div>
-          <br />
-          <CheckboxInput
-            id={config.alwaysLoadCheckboxId}
-            checked={alwaysLoad}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-              if (e.target.checked) {
-                logButtonClick(config.alwaysLoadAnalyticsLabel)
-              }
-              setAlwaysLoad(e.target.checked)
-              saveAlwaysLoad(config.alwaysLoadStorageKey, e.target.checked)
-              setLoadOnce(true)
-            }}
-          />
-          {config.alwaysLoadLabel}
-        </div>
-      </LoadOnRequestControls>
-      {!loadOnce && !alwaysLoad && <NotLoadedSpacer />}
-      {(loadOnce || alwaysLoad) && children}
+      <LoadOnRequestControls>{controls}</LoadOnRequestControls>
+      {!isLoaded && <NotLoadedSpacer />}
+      {isLoaded && children}
     </>
   )
 }
