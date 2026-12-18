@@ -46,7 +46,7 @@ describe('LoadOnRequest', () => {
   test('renders children and stores "always load" as true when the "always load" checkbox is toggled on', () => {
     renderExample()
 
-    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(screen.getByLabelText('Always load example'))
 
     expect(screen.getByText('Expensive section')).not.toBeNull()
     expect(localStorage.getItem('alwaysLoadExample')).toBe('true')
@@ -88,7 +88,7 @@ describe('LoadOnRequest', () => {
       renderExample()
       expect(screen.queryByText('Expensive section')).toBeNull()
 
-      fireEvent.click(screen.getByRole('checkbox'))
+      fireEvent.click(screen.getByLabelText('Always load example'))
 
       expect(screen.getByText('Expensive section')).not.toBeNull()
     })

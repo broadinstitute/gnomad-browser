@@ -114,14 +114,18 @@ exports[`ReadData with "exac" dataset selected has no unexpected changes with ex
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c0 {
@@ -273,14 +277,18 @@ exports[`ReadData with "exac" dataset selected has no unexpected changes with ex
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c2 {
@@ -588,14 +596,18 @@ exports[`ReadData with "gnomad_cnv_r4" dataset selected has no unexpected change
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   <div>
@@ -724,14 +736,18 @@ exports[`ReadData with "gnomad_cnv_r4" dataset selected has no unexpected change
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c2 {
@@ -1039,14 +1055,18 @@ exports[`ReadData with "gnomad_r2_1" dataset selected has no unexpected changes 
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c0 {
@@ -1198,14 +1218,18 @@ exports[`ReadData with "gnomad_r2_1" dataset selected has no unexpected changes 
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c3 {
@@ -1536,14 +1560,18 @@ exports[`ReadData with "gnomad_r2_1_controls" dataset selected has no unexpected
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c0 {
@@ -1695,14 +1723,18 @@ exports[`ReadData with "gnomad_r2_1_controls" dataset selected has no unexpected
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c3 {
@@ -2042,14 +2074,18 @@ exports[`ReadData with "gnomad_r2_1_non_cancer" dataset selected has no unexpect
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c0 {
@@ -2201,14 +2237,18 @@ exports[`ReadData with "gnomad_r2_1_non_cancer" dataset selected has no unexpect
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c3 {
@@ -2548,14 +2588,18 @@ exports[`ReadData with "gnomad_r2_1_non_neuro" dataset selected has no unexpecte
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c0 {
@@ -2707,14 +2751,18 @@ exports[`ReadData with "gnomad_r2_1_non_neuro" dataset selected has no unexpecte
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c3 {
@@ -3054,14 +3102,18 @@ exports[`ReadData with "gnomad_r2_1_non_topmed" dataset selected has no unexpect
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c0 {
@@ -3213,14 +3265,18 @@ exports[`ReadData with "gnomad_r2_1_non_topmed" dataset selected has no unexpect
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c3 {
@@ -3560,14 +3616,18 @@ exports[`ReadData with "gnomad_r3" dataset selected has no unexpected changes wi
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   <div>
@@ -3696,14 +3756,18 @@ exports[`ReadData with "gnomad_r3" dataset selected has no unexpected changes wi
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c2 {
@@ -4011,14 +4075,18 @@ exports[`ReadData with "gnomad_r3_controls_and_biobanks" dataset selected has no
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   <div>
@@ -4147,14 +4215,18 @@ exports[`ReadData with "gnomad_r3_controls_and_biobanks" dataset selected has no
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c3 {
@@ -4485,14 +4557,18 @@ exports[`ReadData with "gnomad_r3_non_cancer" dataset selected has no unexpected
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   <div>
@@ -4621,14 +4697,18 @@ exports[`ReadData with "gnomad_r3_non_cancer" dataset selected has no unexpected
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c3 {
@@ -4959,14 +5039,18 @@ exports[`ReadData with "gnomad_r3_non_neuro" dataset selected has no unexpected 
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   <div>
@@ -5095,14 +5179,18 @@ exports[`ReadData with "gnomad_r3_non_neuro" dataset selected has no unexpected 
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c3 {
@@ -5433,14 +5521,18 @@ exports[`ReadData with "gnomad_r3_non_topmed" dataset selected has no unexpected
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   <div>
@@ -5569,14 +5661,18 @@ exports[`ReadData with "gnomad_r3_non_topmed" dataset selected has no unexpected
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c3 {
@@ -5907,14 +6003,18 @@ exports[`ReadData with "gnomad_r3_non_v2" dataset selected has no unexpected cha
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   <div>
@@ -6043,14 +6143,18 @@ exports[`ReadData with "gnomad_r3_non_v2" dataset selected has no unexpected cha
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c3 {
@@ -6381,14 +6485,18 @@ exports[`ReadData with "gnomad_r4" dataset selected has no unexpected changes wi
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   <div>
@@ -6517,14 +6625,18 @@ exports[`ReadData with "gnomad_r4" dataset selected has no unexpected changes wi
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c2 {
@@ -6832,14 +6944,18 @@ exports[`ReadData with "gnomad_r4_non_ukb" dataset selected has no unexpected ch
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   <div>
@@ -6968,14 +7084,18 @@ exports[`ReadData with "gnomad_r4_non_ukb" dataset selected has no unexpected ch
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c3 {
@@ -7306,14 +7426,18 @@ exports[`ReadData with "gnomad_sv_r2_1" dataset selected has no unexpected chang
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   <div>
@@ -7442,14 +7566,18 @@ exports[`ReadData with "gnomad_sv_r2_1" dataset selected has no unexpected chang
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c2 {
@@ -7757,14 +7885,18 @@ exports[`ReadData with "gnomad_sv_r2_1_controls" dataset selected has no unexpec
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   <div>
@@ -7893,14 +8025,18 @@ exports[`ReadData with "gnomad_sv_r2_1_controls" dataset selected has no unexpec
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c3 {
@@ -8231,14 +8367,18 @@ exports[`ReadData with "gnomad_sv_r2_1_non_neuro" dataset selected has no unexpe
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   <div>
@@ -8367,14 +8507,18 @@ exports[`ReadData with "gnomad_sv_r2_1_non_neuro" dataset selected has no unexpe
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c3 {
@@ -8705,14 +8849,18 @@ exports[`ReadData with "gnomad_sv_r4" dataset selected has no unexpected changes
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   <div>
@@ -8841,14 +8989,18 @@ exports[`ReadData with "gnomad_sv_r4" dataset selected has no unexpected changes
     </button>
     <div>
       <br />
-      <input
-        checked={true}
-        className="c3"
-        id="always-load"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      Always load read data
+      <label
+        htmlFor="always-load"
+      >
+        <input
+          checked={true}
+          className="c3"
+          id="always-load"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        Always load read data
+      </label>
     </div>
   </div>,
   .c2 {

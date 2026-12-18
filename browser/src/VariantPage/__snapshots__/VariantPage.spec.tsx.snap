@@ -7565,14 +7565,18 @@ exports[`VariantPage with the dataset "gnomad_r3" has no unexpected changes 1`] 
         </button>
         <div>
           <br />
-          <input
-            checked={false}
-            className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
-            id="always-load"
-            onChange={[Function]}
-            type="checkbox"
-          />
-          Always load read data
+          <label
+            htmlFor="always-load"
+          >
+            <input
+              checked={false}
+              className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
+              id="always-load"
+              onChange={[Function]}
+              type="checkbox"
+            />
+            Always load read data
+          </label>
         </div>
       </div>
       <div
@@ -15151,14 +15155,18 @@ exports[`VariantPage with the dataset "gnomad_r3_controls_and_biobanks" has no u
         </button>
         <div>
           <br />
-          <input
-            checked={false}
-            className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
-            id="always-load"
-            onChange={[Function]}
-            type="checkbox"
-          />
-          Always load read data
+          <label
+            htmlFor="always-load"
+          >
+            <input
+              checked={false}
+              className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
+              id="always-load"
+              onChange={[Function]}
+              type="checkbox"
+            />
+            Always load read data
+          </label>
         </div>
       </div>
       <div
@@ -22737,14 +22745,18 @@ exports[`VariantPage with the dataset "gnomad_r3_non_cancer" has no unexpected c
         </button>
         <div>
           <br />
-          <input
-            checked={false}
-            className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
-            id="always-load"
-            onChange={[Function]}
-            type="checkbox"
-          />
-          Always load read data
+          <label
+            htmlFor="always-load"
+          >
+            <input
+              checked={false}
+              className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
+              id="always-load"
+              onChange={[Function]}
+              type="checkbox"
+            />
+            Always load read data
+          </label>
         </div>
       </div>
       <div
@@ -30323,14 +30335,18 @@ exports[`VariantPage with the dataset "gnomad_r3_non_neuro" has no unexpected ch
         </button>
         <div>
           <br />
-          <input
-            checked={false}
-            className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
-            id="always-load"
-            onChange={[Function]}
-            type="checkbox"
-          />
-          Always load read data
+          <label
+            htmlFor="always-load"
+          >
+            <input
+              checked={false}
+              className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
+              id="always-load"
+              onChange={[Function]}
+              type="checkbox"
+            />
+            Always load read data
+          </label>
         </div>
       </div>
       <div
@@ -37909,14 +37925,18 @@ exports[`VariantPage with the dataset "gnomad_r3_non_topmed" has no unexpected c
         </button>
         <div>
           <br />
-          <input
-            checked={false}
-            className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
-            id="always-load"
-            onChange={[Function]}
-            type="checkbox"
-          />
-          Always load read data
+          <label
+            htmlFor="always-load"
+          >
+            <input
+              checked={false}
+              className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
+              id="always-load"
+              onChange={[Function]}
+              type="checkbox"
+            />
+            Always load read data
+          </label>
         </div>
       </div>
       <div
@@ -45495,14 +45515,18 @@ exports[`VariantPage with the dataset "gnomad_r3_non_v2" has no unexpected chang
         </button>
         <div>
           <br />
-          <input
-            checked={false}
-            className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
-            id="always-load"
-            onChange={[Function]}
-            type="checkbox"
-          />
-          Always load read data
+          <label
+            htmlFor="always-load"
+          >
+            <input
+              checked={false}
+              className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
+              id="always-load"
+              onChange={[Function]}
+              type="checkbox"
+            />
+            Always load read data
+          </label>
         </div>
       </div>
       <div
@@ -51851,14 +51875,18 @@ exports[`VariantPage with the dataset exac has no unexpected changes 1`] = `
         </button>
         <div>
           <br />
-          <input
-            checked={false}
-            className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
-            id="always-load"
-            onChange={[Function]}
-            type="checkbox"
-          />
-          Always load read data
+          <label
+            htmlFor="always-load"
+          >
+            <input
+              checked={false}
+              className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
+              id="always-load"
+              onChange={[Function]}
+              type="checkbox"
+            />
+            Always load read data
+          </label>
         </div>
       </div>
       <div
@@ -59538,14 +59566,18 @@ exports[`VariantPage with the dataset gnomad_r2_1 has no unexpected changes 1`] 
         </button>
         <div>
           <br />
-          <input
-            checked={false}
-            className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
-            id="always-load"
-            onChange={[Function]}
-            type="checkbox"
-          />
-          Always load read data
+          <label
+            htmlFor="always-load"
+          >
+            <input
+              checked={false}
+              className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
+              id="always-load"
+              onChange={[Function]}
+              type="checkbox"
+            />
+            Always load read data
+          </label>
         </div>
       </div>
       <div
@@ -67225,14 +67257,18 @@ exports[`VariantPage with the dataset gnomad_r2_1_controls has no unexpected cha
         </button>
         <div>
           <br />
-          <input
-            checked={false}
-            className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
-            id="always-load"
-            onChange={[Function]}
-            type="checkbox"
-          />
-          Always load read data
+          <label
+            htmlFor="always-load"
+          >
+            <input
+              checked={false}
+              className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
+              id="always-load"
+              onChange={[Function]}
+              type="checkbox"
+            />
+            Always load read data
+          </label>
         </div>
       </div>
       <div
@@ -74912,14 +74948,18 @@ exports[`VariantPage with the dataset gnomad_r2_1_non_cancer has no unexpected c
         </button>
         <div>
           <br />
-          <input
-            checked={false}
-            className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
-            id="always-load"
-            onChange={[Function]}
-            type="checkbox"
-          />
-          Always load read data
+          <label
+            htmlFor="always-load"
+          >
+            <input
+              checked={false}
+              className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
+              id="always-load"
+              onChange={[Function]}
+              type="checkbox"
+            />
+            Always load read data
+          </label>
         </div>
       </div>
       <div
@@ -82599,14 +82639,18 @@ exports[`VariantPage with the dataset gnomad_r2_1_non_neuro has no unexpected ch
         </button>
         <div>
           <br />
-          <input
-            checked={false}
-            className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
-            id="always-load"
-            onChange={[Function]}
-            type="checkbox"
-          />
-          Always load read data
+          <label
+            htmlFor="always-load"
+          >
+            <input
+              checked={false}
+              className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
+              id="always-load"
+              onChange={[Function]}
+              type="checkbox"
+            />
+            Always load read data
+          </label>
         </div>
       </div>
       <div
@@ -90286,14 +90330,18 @@ exports[`VariantPage with the dataset gnomad_r2_1_non_topmed has no unexpected c
         </button>
         <div>
           <br />
-          <input
-            checked={false}
-            className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
-            id="always-load"
-            onChange={[Function]}
-            type="checkbox"
-          />
-          Always load read data
+          <label
+            htmlFor="always-load"
+          >
+            <input
+              checked={false}
+              className="ChartStyles__CheckboxInput-sc-atxio9-4 ifHXIv"
+              id="always-load"
+              onChange={[Function]}
+              type="checkbox"
+            />
+            Always load read data
+          </label>
         </div>
       </div>
       <div
