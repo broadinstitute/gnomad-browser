@@ -69,18 +69,20 @@ const LoadOnRequest = ({ config, placement = 'aboveSection', children }: LoadOnR
       </Button>
       <div>
         <br />
-        <CheckboxInput
-          id={config.alwaysLoadCheckboxId}
-          checked={alwaysLoad}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-            if (e.target.checked) {
-              logButtonClick(config.alwaysLoadAnalyticsLabel)
-            }
-            setAlwaysLoad(e.target.checked)
-            setLoadOnce(true)
-          }}
-        />
-        {config.alwaysLoadLabel}
+        <label htmlFor={config.alwaysLoadCheckboxId}>
+          <CheckboxInput
+            id={config.alwaysLoadCheckboxId}
+            checked={alwaysLoad}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+              if (e.target.checked) {
+                logButtonClick(config.alwaysLoadAnalyticsLabel)
+              }
+              setAlwaysLoad(e.target.checked)
+              setLoadOnce(true)
+            }}
+          />
+          {config.alwaysLoadLabel}
+        </label>
       </div>
     </>
   )
