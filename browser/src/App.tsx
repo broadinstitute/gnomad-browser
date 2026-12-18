@@ -1,14 +1,14 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react'
-import { BrowserRouter as Router, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter as Router, Link, Route, useLocation } from 'react-router-dom'
 import styled from 'styled-components'
 
 import Delayed from './Delayed'
 import ErrorBoundary from './ErrorBoundary'
+import { useIsHolidayModeActiveOnMount } from './HolidayMode'
 
 import Notifications, { showNotification } from './Notifications'
 import StatusMessage from './StatusMessage'
 import userPreferences from './userPreferences'
-import { ExternalLink } from '@gnomad/ui'
 
 const NavBar = lazy(() => import('./NavBar'))
 const Routes = lazy(() => import('./Routes'))
@@ -70,16 +70,24 @@ const Banner = styled.div`
   }
 `
 
-const BANNER_CONTENT = (
+const BANNER_CONTENT = null
+
+const HOLIDAY_MODE_BANNER_CONTENT = (
   <>
-    Missed our recent talk on common misconceptions about gnomAD?{' '}
-    <ExternalLink href="https://docs.google.com/document/d/1HbD2HjdOUVZCf_0-zgEQyjNkTmKUGeGOh_VYTHTv490/edit?tab=t.0#heading=h.t8hwrqi0tmmw">
-      Watch the recording
-    </ExternalLink>{' '}
-    covering what the resource is, what metadata are available, and the types of studies it
-    includes.
+    The gnomAD Browser is in holiday mode; loading coverage and variants requires one additional
+    click. <Link to="/help/holiday-mode">Read more</Link>.
   </>
 )
+
+export const SiteBanner = () => {
+  const bannerContent = useIsHolidayModeActiveOnMount()
+    ? HOLIDAY_MODE_BANNER_CONTENT
+    : BANNER_CONTENT
+  if (!bannerContent) {
+    return null
+  }
+  return <Banner>{bannerContent}</Banner>
+}
 
 const App = () => {
   const [isLoading, setIsLoading] = useState(true)
@@ -126,7 +134,7 @@ const App = () => {
           <Suspense fallback={null}>
             <TopBarWrapper>
               <NavBar />
-              {BANNER_CONTENT && <Banner>{BANNER_CONTENT}</Banner>}
+              <SiteBanner />
             </TopBarWrapper>
             <Notifications />
 
