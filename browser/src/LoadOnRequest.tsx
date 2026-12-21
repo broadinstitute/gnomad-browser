@@ -1,4 +1,4 @@
-import React, { ReactNode, useEffect, useState } from 'react'
+import React, { ReactNode, useState } from 'react'
 import styled from 'styled-components'
 
 import { Button } from '@gnomad/ui'
@@ -14,6 +14,22 @@ const LoadOnRequestControls = styled.div`
 const NotLoadedSpacer = styled.div`
   margin-bottom: 10rem;
 `
+
+const readAlwaysLoad = (storageKey: string): boolean => {
+  try {
+    return localStorage.getItem(storageKey) === 'true'
+  } catch (error) {
+    return false
+  }
+}
+
+const saveAlwaysLoad = (storageKey: string, alwaysLoad: boolean) => {
+  try {
+    localStorage.setItem(storageKey, alwaysLoad.toString())
+  } catch (error) {
+    // Storage is unavailable, so the choice lasts only until the page unmounts.
+  }
+}
 
 export type LoadOnRequestConfig = {
   helpTopic: string
@@ -33,13 +49,9 @@ type LoadOnRequestProps = {
 
 const LoadOnRequest = ({ config, children }: LoadOnRequestProps) => {
   const [loadOnce, setLoadOnce] = useState<boolean>(false)
-  const [alwaysLoad, setAlwaysLoad] = useState<boolean>(
-    () => localStorage.getItem(config.alwaysLoadStorageKey) === 'true'
+  const [alwaysLoad, setAlwaysLoad] = useState<boolean>(() =>
+    readAlwaysLoad(config.alwaysLoadStorageKey)
   )
-
-  useEffect(() => {
-    localStorage.setItem(config.alwaysLoadStorageKey, alwaysLoad.toString())
-  }, [config.alwaysLoadStorageKey, alwaysLoad])
 
   return (
     <>
@@ -65,6 +77,7 @@ const LoadOnRequest = ({ config, children }: LoadOnRequestProps) => {
                 logButtonClick(config.alwaysLoadAnalyticsLabel)
               }
               setAlwaysLoad(e.target.checked)
+              saveAlwaysLoad(config.alwaysLoadStorageKey, e.target.checked)
               setLoadOnce(true)
             }}
           />
