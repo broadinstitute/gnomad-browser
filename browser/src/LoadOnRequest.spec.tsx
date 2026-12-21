@@ -1,5 +1,5 @@
 import React from 'react'
-import { beforeEach, describe, expect, test } from '@jest/globals'
+import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals'
 import { render, screen, fireEvent } from '@testing-library/react'
 
 import LoadOnRequest, { LoadOnRequestConfig } from './LoadOnRequest'
@@ -34,7 +34,7 @@ describe('LoadOnRequest', () => {
     fireEvent.click(screen.getByText('Load example'))
 
     expect(screen.getByText('Expensive section')).not.toBeNull()
-    expect(localStorage.getItem('alwaysLoadExample')).toBe('false')
+    expect(localStorage.getItem('alwaysLoadExample')).toBeNull()
   })
 
   test('renders children immediately when "always load" is already stored as true', () => {
@@ -50,5 +50,28 @@ describe('LoadOnRequest', () => {
 
     expect(screen.getByText('Expensive section')).not.toBeNull()
     expect(localStorage.getItem('alwaysLoadExample')).toBe('true')
+  })
+
+  describe('when the browser blocks storage', () => {
+    beforeEach(() => {
+      const throwSecurityError = () => {
+        throw new Error('SecurityError: access to storage is denied')
+      }
+      jest.spyOn(Storage.prototype, 'getItem').mockImplementation(throwSecurityError)
+      jest.spyOn(Storage.prototype, 'setItem').mockImplementation(throwSecurityError)
+    })
+
+    afterEach(() => {
+      jest.restoreAllMocks()
+    })
+
+    test('renders the controls and loads children when the "always load" checkbox is toggled on', () => {
+      renderExample()
+      expect(screen.queryByText('Expensive section')).toBeNull()
+
+      fireEvent.click(screen.getByRole('checkbox'))
+
+      expect(screen.getByText('Expensive section')).not.toBeNull()
+    })
   })
 })
