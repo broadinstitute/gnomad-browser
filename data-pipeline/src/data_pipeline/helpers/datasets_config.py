@@ -29,7 +29,7 @@ from data_pipeline.pipelines.gnomad_v4_variants import pipeline as gnomad_v4_var
 from data_pipeline.pipelines.gnomad_v4_coverage import pipeline as gnomad_v4_coverage_pipeline
 from data_pipeline.pipelines.gnomad_v4_cnvs import pipeline as gnomad_v4_cnvs_pipeline
 from data_pipeline.pipelines.gnomad_v4_lof_curation_results import pipeline as gnomad_v4_lof_curation_results_pipeline
-from data_pipeline.data_types.locus import chunk_by_contig
+from data_pipeline.data_types.locus import chunk_by_contig, normalized_contig
 from data_pipeline.data_types.variant import compressed_variant_id, annotate_parquet_variant_location
 
 
@@ -52,6 +52,10 @@ def add_liftover_document_id(ds):
     return ds.annotate(
         document_id=ds.source.reference_genome[4:] + "-" + compressed_variant_id(ds.source.locus, ds.source.alleles)
     )
+
+
+def normalize_chrom(ds):
+    return ds.annotate(chrom=normalized_contig(ds.chrom))
 
 
 DATASETS_CONFIG = {
@@ -415,8 +419,9 @@ DATASETS_CONFIG = {
         },
         "parquet_args": {
             "output_name": "clinvar_variants_grch38",
-            "partition_count": 25,
             "partition_fields": ["chrom"],
+            "one_file_per_partition": True,
+            "sort_by": ["pos", "ref", "alt"],
         },
     },
     "clinvar_grch37_variants": {
@@ -438,8 +443,10 @@ DATASETS_CONFIG = {
             "block_size": 2_000,
         },
         "parquet_args": {
-            "partition_count": 25,
+            "output_name": "clinvar_variants_grch37",
             "partition_fields": ["chrom"],
+            "one_file_per_partition": True,
+            "sort_by": ["pos", "ref", "alt"],
         },
     },
     ##############################################################################################################
@@ -468,9 +475,29 @@ DATASETS_CONFIG = {
                 ).get_output_path()
             )
         ),
+        # The source file uses "chr1"; Parquet readers expect "1", as in the other datasets.
+        "get_table_for_parquet": lambda: normalize_chrom(
+            subset_table(
+                hl.read_table(
+                    gnomad_v3_genomic_constraint_regions_pipeline.get_output(
+                        "gnomad_v3_genomic_constraint_regions"
+                    ).get_output_path()
+                )
+            )
+        ),
         "args": {
             "index": "gnomad_v3_genomic_constraint_regions",
             "id_field": "element_id",
+        },
+        "parquet_args": {
+            "output_name": "gnomad_genomic_constraint_regions_v3",
+            "partition_fields": ["chrom"],
+            "sort_by": ["start"],
+            "one_file_per_partition": True,
+            "compression": "zstd",
+            "write_options": {
+                "parquet.compression.codec.zstd.level": 1,
+            },
         },
     },
     "missingness_sample": {

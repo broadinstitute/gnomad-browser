@@ -25,10 +25,13 @@ def posbin(position: hl.expr.Int32Expression) -> hl.expr.Int64Expression:
 
 
 def chunk_by_contig(ds: hl.Table):
-    contigs = sorted(ds.aggregate(hl.agg.collect_as_set(ds.locus.contig)))
+    # Filtering on the raw contig rather than the label lets Hail read only that contig's rows.
+    labeled_contigs = ds.aggregate(
+        hl.agg.collect_as_set(hl.tuple([normalized_contig(ds.locus.contig), ds.locus.contig]))
+    )
 
     chunks = []
-    for contig in contigs:
-        chunks.append((contig, ds.filter(ds.locus.contig == contig)))
+    for label, contig in sorted(labeled_contigs):
+        chunks.append((label, ds.filter(ds.locus.contig == contig)))
 
     return chunks
